@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار تطوير الذات وتنمية الإبداع</title>
+  <title>منصة اختبارات المراجعة التفاعلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -11,15 +11,10 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-2: #273549;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
-      --err: #ef4444;
-      --err-bg: rgba(239, 68, 68, 0.14);
       --border: rgba(148, 163, 184, 0.18);
     }
 
@@ -30,527 +25,121 @@
       background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 28px 16px;
       line-height: 1.7;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
     .header {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-radius: 22px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
       text-align: center;
     }
 
     .header h1 {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .header p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
     }
 
-    .stats {
+    .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
     }
 
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .progress-wrap {
-      background: var(--card);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin-bottom: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.35s ease;
-    }
-
-    .quiz-card {
+    .subject-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
-    }
-
-    .meta-row {
+      padding: 22px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .badge {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .q-type {
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: right;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
+    .subject-card:hover {
+      transform: translateY(-3px);
       border-color: var(--accent);
-      transform: translateY(-1px);
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: #dcfce7;
-    }
-
-    .option-btn.wrong {
-      background: var(--err-bg);
-      border-color: var(--err);
-      color: #fee2e2;
-    }
-
-    .feedback {
-      margin-top: 18px;
-      padding: 14px 16px;
+    .subject-icon {
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
-      display: none;
-      font-size: 0.95rem;
-    }
-
-    .feedback.ok {
-      display: block;
-      background: var(--ok-bg);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    .feedback.err {
-      display: block;
-      background: var(--err-bg);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .actions {
-      margin-top: 20px;
       display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09111e;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 22px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result-box {
-      text-align: center;
-    }
-
-    .score-circle {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      margin: 16px auto;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(56, 189, 248, 0.12);
-      border: 3px solid var(--accent);
-    }
-
-    .score-num {
-      font-size: 2rem;
+      font-size: 1.35rem;
       font-weight: 800;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 12px;
     }
 
-    .review-list {
-      text-align: right;
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .subject-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    .review-item {
-      background: var(--card-2);
+    .subject-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .start-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #09111e;
       border-radius: 12px;
-      padding: 12px 14px;
-      border-right: 4px solid var(--ok);
-      font-size: 0.92rem;
-    }
-
-    .review-item.bad {
-      border-right-color: var(--err);
+      padding: 11px 16px;
+      font-size: 0.96rem;
+      font-weight: 800;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>لعبة مراجعة: تطوير الذات وتنمية الإبداع</h1>
-      <p>10 أسئلة تفاعلية بترتيب عشوائي (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح</p>
+      <h1>منصة المراجعة التفاعلية للامتحان</h1>
+      <p>اختر المادة للانتقال إلى صفحة الأسئلة الخاصة بها</p>
     </div>
 
-    <div class="stats">
-      <div class="stat-box">
-        <div class="stat-label">السؤال</div>
-        <div class="stat-val" id="qCounter">1 / 10</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">النتيجة</div>
-        <div class="stat-val" id="scoreVal">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">النسبة</div>
-        <div class="stat-val" id="pctVal">0%</div>
-      </div>
-    </div>
+    <div class="subjects-grid">
+      <div class="subject-card">
+       
 
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
+      <div class="subject-card">
+        <div>
+          <div class="subject-icon">ذ</div>
+          <div class="subject-title"> مادة تطوير الذات وتنميه الابداع</div>
+          <div class="subject-desc">مفهوم الذات، الوعي وتقدير الذات، الثقة بالنفس، التفكير، والأفكار اللاعقلانية.</div>
+        </div>
+        <a class="start-link" href="self-dev.html">دخول تطوير الذات</a>
+      </div>
 
-    <div class="quiz-card" id="quizCard"></div>
+     
+    </div>
   </div>
-
-  <script>
-    const questions = [
-      {
-        origNum: 1,
-        topic: "تنمية الإبداع — التفكير التباعدي والتقاربي",
-        type: "اختيار من متعدد",
-        q: "النمط الذي يبحث في عدة حلول وبدائل مقترحة متعددة وغير تقليدية لحل المشكلات يُسمى:",
-        options: ["التفكير التقاربي", "التفكير التباعدي", "التفكير التقليدي المباشر", "الحفظ والتلقين"],
-        answer: 1,
-        explain: "التفكير التباعدي يبحث في حلول وبدائل متعددة وغير تقليدية ويرتبط بالابتكار والإبداع، بينما يركز التفكير التقاربي على حل واحد مباشر ومحدد."
-      },
-      {
-        origNum: 2,
-        topic: "تنمية الإبداع — مكونات الابتكار",
-        type: "اختيار من متعدد",
-        q: "ندرة أو قلة تكرار الحلول بالمعنى الإحصائي بالنسبة للمجتمع أو الثقافة يعبّر عن مكون:",
-        options: ["الطلاقة", "المرونة", "الأصالة", "السرعة"],
-        answer: 2,
-        explain: "الأصالة (Degree of originality) تعني ندرة الفكرة أو الحل وجدته وعدم تكراره الشائع، بينما الطلاقة كثرة الأفكار والمرونة تنوعها."
-      },
-      {
-        origNum: 3,
-        topic: "تنمية الإبداع — مكونات الابتكار",
-        type: "صح وخطأ",
-        q: "المرونة (Degree of Flexibility) تعني القدرة على إنتاج مجموعة متنوعة من الحلول والاستجابات والأفكار وطرق جديدة لمعالجة المواقف.",
-        options: ["صح", "خطأ"],
-        answer: 0,
-        explain: "العبارة صحيحة؛ المرونة ترتبط بتنوع الاستجابات والحلول وتعدد زوايا معالجة الموقف."
-      },
-      {
-        origNum: 4,
-        topic: "تنمية الإبداع — دور الأسرة",
-        type: "اختيار من متعدد",
-        q: "من أبرز سمات التنشئة الأسرية التي تنمي الإبداع لدى الأبناء:",
-        options: [
-          "التسلط والإرهاب ومنع الحوار",
-          "الاعتماد الكامل على الوالدين في كل قرار",
-          "منح الحرية والاستقلالية في التفكير مع الإشراف والتشجيع دون تفريط",
-          "معاملة الطفل المبدع كنموذج متعالي منعزل عن غيره"
-        ],
-        answer: 2,
-        explain: "تشير الدراسات إلى أن التنشئة الداعمة للاستقلالية والحوار والتشجيع المعتدل تعزز الإبداع وتبني شخصية متوازنة."
-      },
-      {
-        origNum: 5,
-        topic: "تنمية الإبداع — المؤسسات والذكاء",
-        type: "صح وخطأ",
-        q: "وفقاً لمقاييس تورانس للإبداع، يُستخدم اختبار البطاقات لتوضيح الفرق بين الاستخدام التقليدي والابتكاري.",
-        options: ["صح", "خطأ"],
-        answer: 0,
-        explain: "العبارة صحيحة؛ يبرز اختبار البطاقات الفرق بين الاستخدام التقليدي المألوف والاستخدام الابتكاري المتنوع."
-      },
-      {
-        origNum: 6,
-        topic: "تنمية الإبداع — الذكاء",
-        type: "اختيار من متعدد",
-        q: "تصنيف اختبارات الذكاء إلى (اختبارات سرعة واختبارات قوة) يعتمد على أساس:",
-        options: ["نوع الأداء", "محتوى الاختبار", "الزمن", "طريقة الإجراء"],
-        answer: 2,
-        explain: "بحسب الزمن تُصنف اختبارات الذكاء إلى اختبارات سرعة (ذات زمن محدد) واختبارات قوة (ليس لها زمن محدد)."
-      },
-      {
-        origNum: 7,
-        topic: "تطوير الذات — التفكير الإيجابي والسلبي",
-        type: "صح وخطأ",
-        q: "التفكير الإيجابي يعني تجاهل المشكلات والواقع تماماً دون تعامل عملي معها.",
-        options: ["صح", "خطأ"],
-        answer: 1,
-        explain: "العبارة خاطئة؛ التفكير الإيجابي يتعامل بواقعية وتفاؤل وحلول بناءة مع التحديات ولا يعني إنكار الواقع."
-      },
-      {
-        origNum: 8,
-        topic: "تطوير الذات — الثقة بالنفس",
-        type: "اختيار من متعدد",
-        q: "الثقة بالنفس الصحية تتسم غالباً بـ:",
-        options: [
-          "الخوف الدائم من المحاولة والتهرب من المسؤولية",
-          "تقدير واقعي للقدرات وتقبل النجاح والإخفاق كفرصة للتعلم",
-          "الغرور والادعاء بمعرفة كل شيء دون خطأ",
-          "الاعتماد الدائم على مدح الآخرين لتحديد قيمتك"
-        ],
-        answer: 1,
-        explain: "الثقة بالنفس المتوازنة تقوم على معرفة حقيقية بالقدرات والحدود والقدرة على المحاولة والتعلم من التجارب."
-      },
-      {
-        origNum: 9,
-        topic: "تطوير الذات — الوعي وتقدير الذات",
-        type: "صح وخطأ",
-        q: "الوعي بالذات يساعد الفرد على فهم مشاعره وانفعالاته ونقاط قوته وضعفه وتوجيه سلوكه بوعي.",
-        options: ["صح", "خطأ"],
-        answer: 0,
-        explain: "العبارة صحيحة؛ الوعي الذاتي هو الخطوة الأساسية لفهم الذات وضبط الانفعالات وتطوير السلوك."
-      },
-      {
-        origNum: 10,
-        topic: "تطوير الذات — الأفكار اللاعقلانية",
-        type: "اختيار من متعدد",
-        q: "من سمات الأفكار اللاعقلانية أنها:",
-        options: [
-          "مرنة وتقبل التعديل بناءً على الأدلة الواقعية",
-          "مبالغ فيها وجامدة وتؤدي إلى اضطراب أو إحباط غير مبرر",
-          "تعتمد على الحقائق الموضوعية والمنطق الواضح",
-          "تساعد دائماً على التكيف النفسي السليم"
-        ],
-        answer: 1,
-        explain: "الأفكار اللاعقلانية تتسم بالجمود والتعميم والمبالغة والانفعال غير الواقعي، مما يسبب ضغطاً نفسياً وسلوكاً غير مثمر."
-      }
-    ];
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    let activeQuestions = [];
-    let index = 0;
-    let score = 0;
-    let answered = false;
-    const history = [];
-
-    const quizCard = document.getElementById("quizCard");
-    const qCounter = document.getElementById("qCounter");
-    const scoreVal = document.getElementById("scoreVal");
-    const pctVal = document.getElementById("pctVal");
-    const progressBar = document.getElementById("progressBar");
-
-    function updateStats() {
-      const shownQ = Math.min(index + 1, activeQuestions.length);
-      qCounter.textContent = `${shownQ} / ${activeQuestions.length}`;
-      scoreVal.textContent = score;
-      const pct = Math.round((score / activeQuestions.length) * 100);
-      pctVal.textContent = `${pct}%`;
-      progressBar.style.width = `${(index / activeQuestions.length) * 100}%`;
-    }
-
-    function renderQuestion() {
-      answered = false;
-      updateStats();
-      const item = activeQuestions[index];
-
-      quizCard.innerHTML = `
-        <div class="meta-row">
-          <span class="badge">${item.topic}</span>
-          <span class="q-type">${item.type}</span>
-        </div>
-        <div class="question-text">${index + 1}. ${item.q}</div>
-        <div class="options" id="optionsBox">
-          ${item.options.map((opt, idx) => `
-            <button class="option-btn" onclick="selectOption(${idx})">${opt}</button>
-          `).join("")}
-        </div>
-        <div class="feedback" id="feedbackBox"></div>
-        <div class="actions">
-          <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
-            ${index === activeQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
-          </button>
-        </div>
-      `;
-    }
-
-    window.selectOption = function(selectedIdx) {
-      if (answered) return;
-      answered = true;
-
-      const item = activeQuestions[index];
-      const buttons = document.querySelectorAll(".option-btn");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const nextBtn = document.getElementById("nextBtn");
-
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === item.answer) btn.classList.add("correct");
-        if (idx === selectedIdx && selectedIdx !== item.answer) btn.classList.add("wrong");
-      });
-
-      const isCorrect = selectedIdx === item.answer;
-      if (isCorrect) {
-        score++;
-        feedbackBox.className = "feedback ok";
-        feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> — ${item.explain}`;
-      } else {
-        feedbackBox.className = "feedback err";
-        feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
-      }
-
-      history.push({
-        origNum: item.origNum,
-        q: item.q,
-        chosen: item.options[selectedIdx],
-        correct: item.options[item.answer],
-        isCorrect
-      });
-
-      scoreVal.textContent = score;
-      pctVal.textContent = `${Math.round((score / activeQuestions.length) * 100)}%`;
-      nextBtn.disabled = false;
-    };
-
-    window.nextQuestion = function() {
-      index++;
-      if (index < activeQuestions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    };
-
-    function showResult() {
-      progressBar.style.width = "100%";
-      const pct = Math.round((score / activeQuestions.length) * 100);
-      let msg = "ممتاز جداً! مستوى قوي ومستعد للامتحان.";
-      if (pct < 50) msg = "بداية جيدة، راجع النقاط التي أخطأت فيها وأعد المحاولة.";
-      else if (pct < 80) msg = "جيد جداً! فاضل لك لمسات بسيطة وتقفل الدرجة.";
-
-      quizCard.innerHTML = `
-        <div class="result-box">
-          <h2>انتهى الاختبار</h2>
-          <p style="color: var(--muted); margin-top: 6px;">${msg}</p>
-          <div class="score-circle">
-            <div class="score-num">${score}/${activeQuestions.length}</div>
-            <div style="font-size: 0.85rem; color: var(--muted);">${pct}%</div>
-          </div>
-          <button class="btn" onclick="restartQuiz()">إعادة الاختبار بترتيب جديد</button>
-          <div class="review-list">
-            ${history.map((h, i) => `
-              <div class="review-item ${h.isCorrect ? "" : "bad"}">
-                <div><strong>#${i + 1} (سؤال ${h.origNum}):</strong> ${h.q}</div>
-                <div style="margin-top: 4px;">
-                  إجابتك: <strong>${h.chosen}</strong>
-                  ${!h.isCorrect ? ` | الصحيح: <strong>${h.correct}</strong>` : ""}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function startNewSession() {
-      activeQuestions = shuffleArray(questions);
-      index = 0;
-      score = 0;
-      history.length = 0;
-      renderQuestion();
-    }
-
-    window.restartQuiz = startNewSession;
-
-    startNewSession();
-  </script>
 </body>
 </html>
