@@ -273,7 +273,7 @@
   <div class="container">
     <div class="header">
       <h1>لعبة مراجعة: تطوير الذات وتنمية الإبداع</h1>
-      <p>10 أسئلة تفاعلية (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح</p>
+      <p>10 أسئلة تفاعلية بترتيب عشوائي (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح</p>
     </div>
 
     <div class="stats">
@@ -301,6 +301,7 @@
   <script>
     const questions = [
       {
+        origNum: 1,
         topic: "تنمية الإبداع — التفكير التباعدي والتقاربي",
         type: "اختيار من متعدد",
         q: "النمط الذي يبحث في عدة حلول وبدائل مقترحة متعددة وغير تقليدية لحل المشكلات يُسمى:",
@@ -309,6 +310,7 @@
         explain: "التفكير التباعدي يبحث في حلول وبدائل متعددة وغير تقليدية ويرتبط بالابتكار والإبداع، بينما يركز التفكير التقاربي على حل واحد مباشر ومحدد."
       },
       {
+        origNum: 2,
         topic: "تنمية الإبداع — مكونات الابتكار",
         type: "اختيار من متعدد",
         q: "ندرة أو قلة تكرار الحلول بالمعنى الإحصائي بالنسبة للمجتمع أو الثقافة يعبّر عن مكون:",
@@ -317,6 +319,7 @@
         explain: "الأصالة (Degree of originality) تعني ندرة الفكرة أو الحل وجدته وعدم تكراره الشائع، بينما الطلاقة كثرة الأفكار والمرونة تنوعها."
       },
       {
+        origNum: 3,
         topic: "تنمية الإبداع — مكونات الابتكار",
         type: "صح وخطأ",
         q: "المرونة (Degree of Flexibility) تعني القدرة على إنتاج مجموعة متنوعة من الحلول والاستجابات والأفكار وطرق جديدة لمعالجة المواقف.",
@@ -325,6 +328,7 @@
         explain: "العبارة صحيحة؛ المرونة ترتبط بتنوع الاستجابات والحلول وتعدد زوايا معالجة الموقف."
       },
       {
+        origNum: 4,
         topic: "تنمية الإبداع — دور الأسرة",
         type: "اختيار من متعدد",
         q: "من أبرز سمات التنشئة الأسرية التي تنمي الإبداع لدى الأبناء:",
@@ -338,6 +342,7 @@
         explain: "تشير الدراسات إلى أن التنشئة الداعمة للاستقلالية والحوار والتشجيع المعتدل تعزز الإبداع وتبني شخصية متوازنة."
       },
       {
+        origNum: 5,
         topic: "تنمية الإبداع — المؤسسات والذكاء",
         type: "صح وخطأ",
         q: "وفقاً لمقاييس تورانس للإبداع، يُستخدم اختبار البطاقات لتوضيح الفرق بين الاستخدام التقليدي والابتكاري.",
@@ -346,6 +351,7 @@
         explain: "العبارة صحيحة؛ يبرز اختبار البطاقات الفرق بين الاستخدام التقليدي المألوف والاستخدام الابتكاري المتنوع."
       },
       {
+        origNum: 6,
         topic: "تنمية الإبداع — الذكاء",
         type: "اختيار من متعدد",
         q: "تصنيف اختبارات الذكاء إلى (اختبارات سرعة واختبارات قوة) يعتمد على أساس:",
@@ -354,6 +360,7 @@
         explain: "بحسب الزمن تُصنف اختبارات الذكاء إلى اختبارات سرعة (ذات زمن محدد) واختبارات قوة (ليس لها زمن محدد)."
       },
       {
+        origNum: 7,
         topic: "تطوير الذات — التفكير الإيجابي والسلبي",
         type: "صح وخطأ",
         q: "التفكير الإيجابي يعني تجاهل المشكلات والواقع تماماً دون تعامل عملي معها.",
@@ -362,12 +369,13 @@
         explain: "العبارة خاطئة؛ التفكير الإيجابي يتعامل بواقعية وتفاؤل وحلول بناءة مع التحديات ولا يعني إنكار الواقع."
       },
       {
+        origNum: 8,
         topic: "تطوير الذات — الثقة بالنفس",
         type: "اختيار من متعدد",
         q: "الثقة بالنفس الصحية تتسم غالباً بـ:",
         options: [
           "الخوف الدائم من المحاولة والتهرب من المسؤولية",
-          "تقدير واقعـي للقدرات وتقبل النجاح والإخفاق كفرصة للتعلم",
+          "تقدير واقعي للقدرات وتقبل النجاح والإخفاق كفرصة للتعلم",
           "الغرور والادعاء بمعرفة كل شيء دون خطأ",
           "الاعتماد الدائم على مدح الآخرين لتحديد قيمتك"
         ],
@@ -375,6 +383,7 @@
         explain: "الثقة بالنفس المتوازنة تقوم على معرفة حقيقية بالقدرات والحدود والقدرة على المحاولة والتعلم من التجارب."
       },
       {
+        origNum: 9,
         topic: "تطوير الذات — الوعي وتقدير الذات",
         type: "صح وخطأ",
         q: "الوعي بالذات يساعد الفرد على فهم مشاعره وانفعالاته ونقاط قوته وضعفه وتوجيه سلوكه بوعي.",
@@ -383,6 +392,7 @@
         explain: "العبارة صحيحة؛ الوعي الذاتي هو الخطوة الأساسية لفهم الذات وضبط الانفعالات وتطوير السلوك."
       },
       {
+        origNum: 10,
         topic: "تطوير الذات — الأفكار اللاعقلانية",
         type: "اختيار من متعدد",
         q: "من سمات الأفكار اللاعقلانية أنها:",
@@ -397,6 +407,16 @@
       }
     ];
 
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let activeQuestions = [];
     let index = 0;
     let score = 0;
     let answered = false;
@@ -409,18 +429,18 @@
     const progressBar = document.getElementById("progressBar");
 
     function updateStats() {
-      const shownQ = Math.min(index + 1, questions.length);
-      qCounter.textContent = `${shownQ} / ${questions.length}`;
+      const shownQ = Math.min(index + 1, activeQuestions.length);
+      qCounter.textContent = `${shownQ} / ${activeQuestions.length}`;
       scoreVal.textContent = score;
-      const pct = Math.round((score / questions.length) * 100);
+      const pct = Math.round((score / activeQuestions.length) * 100);
       pctVal.textContent = `${pct}%`;
-      progressBar.style.width = `${(index / questions.length) * 100}%`;
+      progressBar.style.width = `${(index / activeQuestions.length) * 100}%`;
     }
 
     function renderQuestion() {
       answered = false;
       updateStats();
-      const item = questions[index];
+      const item = activeQuestions[index];
 
       quizCard.innerHTML = `
         <div class="meta-row">
@@ -436,7 +456,7 @@
         <div class="feedback" id="feedbackBox"></div>
         <div class="actions">
           <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
-            ${index === questions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
+            ${index === activeQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
           </button>
         </div>
       `;
@@ -446,7 +466,7 @@
       if (answered) return;
       answered = true;
 
-      const item = questions[index];
+      const item = activeQuestions[index];
       const buttons = document.querySelectorAll(".option-btn");
       const feedbackBox = document.getElementById("feedbackBox");
       const nextBtn = document.getElementById("nextBtn");
@@ -468,6 +488,7 @@
       }
 
       history.push({
+        origNum: item.origNum,
         q: item.q,
         chosen: item.options[selectedIdx],
         correct: item.options[item.answer],
@@ -475,13 +496,13 @@
       });
 
       scoreVal.textContent = score;
-      pctVal.textContent = `${Math.round((score / questions.length) * 100)}%`;
+      pctVal.textContent = `${Math.round((score / activeQuestions.length) * 100)}%`;
       nextBtn.disabled = false;
     };
 
     window.nextQuestion = function() {
       index++;
-      if (index < questions.length) {
+      if (index < activeQuestions.length) {
         renderQuestion();
       } else {
         showResult();
@@ -490,7 +511,7 @@
 
     function showResult() {
       progressBar.style.width = "100%";
-      const pct = Math.round((score / questions.length) * 100);
+      const pct = Math.round((score / activeQuestions.length) * 100);
       let msg = "ممتاز جداً! مستوى قوي ومستعد للامتحان.";
       if (pct < 50) msg = "بداية جيدة، راجع النقاط التي أخطأت فيها وأعد المحاولة.";
       else if (pct < 80) msg = "جيد جداً! فاضل لك لمسات بسيطة وتقفل الدرجة.";
@@ -500,14 +521,14 @@
           <h2>انتهى الاختبار</h2>
           <p style="color: var(--muted); margin-top: 6px;">${msg}</p>
           <div class="score-circle">
-            <div class="score-num">${score}/${questions.length}</div>
+            <div class="score-num">${score}/${activeQuestions.length}</div>
             <div style="font-size: 0.85rem; color: var(--muted);">${pct}%</div>
           </div>
-          <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
+          <button class="btn" onclick="restartQuiz()">إعادة الاختبار بترتيب جديد</button>
           <div class="review-list">
             ${history.map((h, i) => `
               <div class="review-item ${h.isCorrect ? "" : "bad"}">
-                <div><strong>س${i + 1}:</strong> ${h.q}</div>
+                <div><strong>#${i + 1} (سؤال ${h.origNum}):</strong> ${h.q}</div>
                 <div style="margin-top: 4px;">
                   إجابتك: <strong>${h.chosen}</strong>
                   ${!h.isCorrect ? ` | الصحيح: <strong>${h.correct}</strong>` : ""}
@@ -519,14 +540,17 @@
       `;
     }
 
-    window.restartQuiz = function() {
+    function startNewSession() {
+      activeQuestions = shuffleArray(questions);
       index = 0;
       score = 0;
       history.length = 0;
       renderQuestion();
-    };
+    }
 
-    renderQuestion();
+    window.restartQuiz = startNewSession;
+
+    startNewSession();
   </script>
 </body>
 </html>
