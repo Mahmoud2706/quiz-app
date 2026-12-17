@@ -299,9 +299,9 @@
   </div>
 
   <script>
-     const STORAGE_KEY = "quiz_state_entrepreneurship";
+    const STORAGE_KEY = "quiz_state_self_dev_creativity";
 
-    const questions = [
+ const questions = [
      {
         topic: "تنمية الإبداع — التدريس الإبداعي",
         type: "صح وخطأ",
@@ -4050,7 +4050,18 @@
 
 
     ];
-let index = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let activeQuestions = shuffleArray(questions);
+    let index = 0;
     let score = 0;
     let answered = false;
     let currentSelectedIdx = null;
@@ -4062,10 +4073,16 @@ let index = 0;
     const scoreVal = document.getElementById("scoreVal");
     const pctVal = document.getElementById("pctVal");
     const progressBar = document.getElementById("progressBar");
+    const subtitleText = document.getElementById("subtitleText");
+
+    if (subtitleText && questions.length) {
+      subtitleText.textContent = `${questions.length} أسئلة تفاعلية (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح`;
+    }
 
     function saveState() {
       try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeQuestions,
           index,
           score,
           answered,
@@ -4089,7 +4106,13 @@ let index = 0;
         const data = JSON.parse(raw);
         if (!Array.isArray(data.history)) return false;
 
-        index = Math.min(Math.max(Number(data.index) || 0, 0), Math.max(questions.length - 1, 0));
+        if (Array.isArray(data.activeQuestions) && data.activeQuestions.length === questions.length) {
+          activeQuestions = data.activeQuestions;
+        } else {
+          activeQuestions = shuffleArray(questions);
+        }
+
+        index = Math.min(Math.max(Number(data.index) || 0, 0), Math.max(activeQuestions.length - 1, 0));
         score = Number(data.score) || 0;
         answered = Boolean(data.answered);
         currentSelectedIdx =
@@ -4106,9 +4129,9 @@ let index = 0;
     }
 
     function updateStats() {
-      const total = questions.length || 1;
-      const shownQ = isFinished ? questions.length : Math.min(index + 1, questions.length);
-      qCounter.textContent = `${shownQ} / ${questions.length}`;
+      const total = activeQuestions.length || 1;
+      const shownQ = isFinished ? activeQuestions.length : Math.min(index + 1, activeQuestions.length);
+      qCounter.textContent = `${shownQ} / ${activeQuestions.length}`;
       scoreVal.textContent = score;
       const pct = Math.round((score / total) * 100);
       pctVal.textContent = `${pct}%`;
@@ -4116,7 +4139,7 @@ let index = 0;
     }
 
     function applyAnsweredUI(selectedIdx) {
-      const item = questions[index];
+      const item = activeQuestions[index];
       const buttons = document.querySelectorAll(".option-btn");
       const feedbackBox = document.getElementById("feedbackBox");
       const nextBtn = document.getElementById("nextBtn");
@@ -4140,14 +4163,14 @@ let index = 0;
     }
 
     function renderQuestion() {
-      if (!questions.length) {
+      if (!activeQuestions.length) {
         quizCard.innerHTML = `<p style="text-align:center; color:var(--muted);">لا توجد أسئلة متاحة حالياً.</p>`;
         return;
       }
 
       isFinished = false;
       updateStats();
-      const item = questions[index];
+      const item = activeQuestions[index];
 
       quizCard.innerHTML = `
         <div class="meta-row">
@@ -4163,7 +4186,7 @@ let index = 0;
         <div class="feedback" id="feedbackBox"></div>
         <div class="actions">
           <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
-            ${index === questions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
+            ${index === activeQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
           </button>
         </div>
       `;
@@ -4178,7 +4201,7 @@ let index = 0;
       answered = true;
       currentSelectedIdx = selectedIdx;
 
-      const item = questions[index];
+      const item = activeQuestions[index];
       const isCorrect = selectedIdx === item.answer;
 
       if (isCorrect) {
@@ -4202,7 +4225,7 @@ let index = 0;
       answered = false;
       currentSelectedIdx = null;
 
-      if (index < questions.length) {
+      if (index < activeQuestions.length) {
         saveState();
         renderQuestion();
       } else {
@@ -4215,7 +4238,7 @@ let index = 0;
     function showResult() {
       isFinished = true;
       updateStats();
-      const total = questions.length || 1;
+      const total = activeQuestions.length || 1;
       const pct = Math.round((score / total) * 100);
       const wrongItems = history
         .map((h, i) => ({ ...h, qNum: i + 1 }))
@@ -4241,7 +4264,7 @@ let index = 0;
           <h2>انتهى الاختبار</h2>
           <p style="color: var(--muted); margin-top: 6px;">${msg}</p>
           <div class="score-circle">
-            <div class="score-num">${score}/${questions.length}</div>
+            <div class="score-num">${score}/${activeQuestions.length}</div>
             <div style="font-size: 0.85rem; color: var(--muted);">${pct}%</div>
           </div>
           <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
@@ -4253,6 +4276,7 @@ let index = 0;
     }
 
     window.restartQuiz = function() {
+      activeQuestions = shuffleArray(questions);
       index = 0;
       score = 0;
       answered = false;
