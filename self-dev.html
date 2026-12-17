@@ -299,6 +299,8 @@
   </div>
 
   <script>
+     const STORAGE_KEY = "quiz_state_entrepreneurship";
+
     const questions = [
      {
         topic: "تنمية الإبداع — التدريس الإبداعي",
@@ -4048,10 +4050,11 @@
 
 
     ];
-
-    let index = 0;
+let index = 0;
     let score = 0;
     let answered = false;
+    let currentSelectedIdx = null;
+    let isFinished = false;
     const history = [];
 
     const quizCard = document.getElementById("quizCard");
@@ -4060,17 +4063,89 @@
     const pctVal = document.getElementById("pctVal");
     const progressBar = document.getElementById("progressBar");
 
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          index,
+          score,
+          answered,
+          currentSelectedIdx,
+          isFinished,
+          history
+        }));
+      } catch (e) {}
+    }
+
+    function clearState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data.history)) return false;
+
+        index = Math.min(Math.max(Number(data.index) || 0, 0), Math.max(questions.length - 1, 0));
+        score = Number(data.score) || 0;
+        answered = Boolean(data.answered);
+        currentSelectedIdx =
+          typeof data.currentSelectedIdx === "number" ? data.currentSelectedIdx : null;
+        isFinished = Boolean(data.isFinished);
+
+        history.length = 0;
+        data.history.forEach(item => history.push(item));
+
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function updateStats() {
-      const shownQ = Math.min(index + 1, questions.length);
+      const total = questions.length || 1;
+      const shownQ = isFinished ? questions.length : Math.min(index + 1, questions.length);
       qCounter.textContent = `${shownQ} / ${questions.length}`;
       scoreVal.textContent = score;
-      const pct = Math.round((score / questions.length) * 100);
+      const pct = Math.round((score / total) * 100);
       pctVal.textContent = `${pct}%`;
-      progressBar.style.width = `${(index / questions.length) * 100}%`;
+      progressBar.style.width = isFinished ? "100%" : `${(index / total) * 100}%`;
+    }
+
+    function applyAnsweredUI(selectedIdx) {
+      const item = questions[index];
+      const buttons = document.querySelectorAll(".option-btn");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const nextBtn = document.getElementById("nextBtn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) btn.classList.add("correct");
+        if (idx === selectedIdx && selectedIdx !== item.answer) btn.classList.add("wrong");
+      });
+
+      const isCorrect = selectedIdx === item.answer;
+      if (isCorrect) {
+        feedbackBox.className = "feedback ok";
+        feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> — ${item.explain}`;
+      } else {
+        feedbackBox.className = "feedback err";
+        feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
+      }
+
+      if (nextBtn) nextBtn.disabled = false;
     }
 
     function renderQuestion() {
-      answered = false;
+      if (!questions.length) {
+        quizCard.innerHTML = `<p style="text-align:center; color:var(--muted);">لا توجد أسئلة متاحة حالياً.</p>`;
+        return;
+      }
+
+      isFinished = false;
       updateStats();
       const item = questions[index];
 
@@ -4092,31 +4167,22 @@
           </button>
         </div>
       `;
+
+      if (answered && currentSelectedIdx !== null) {
+        applyAnsweredUI(currentSelectedIdx);
+      }
     }
 
     window.selectOption = function(selectedIdx) {
       if (answered) return;
       answered = true;
+      currentSelectedIdx = selectedIdx;
 
       const item = questions[index];
-      const buttons = document.querySelectorAll(".option-btn");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const nextBtn = document.getElementById("nextBtn");
-
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === item.answer) btn.classList.add("correct");
-        if (idx === selectedIdx && selectedIdx !== item.answer) btn.classList.add("wrong");
-      });
-
       const isCorrect = selectedIdx === item.answer;
+
       if (isCorrect) {
         score++;
-        feedbackBox.className = "feedback ok";
-        feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> — ${item.explain}`;
-      } else {
-        feedbackBox.className = "feedback err";
-        feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
       }
 
       history.push({
@@ -4126,26 +4192,49 @@
         isCorrect
       });
 
-      scoreVal.textContent = score;
-      pctVal.textContent = `${Math.round((score / questions.length) * 100)}%`;
-      nextBtn.disabled = false;
+      applyAnsweredUI(selectedIdx);
+      updateStats();
+      saveState();
     };
 
     window.nextQuestion = function() {
       index++;
+      answered = false;
+      currentSelectedIdx = null;
+
       if (index < questions.length) {
+        saveState();
         renderQuestion();
       } else {
+        isFinished = true;
+        saveState();
         showResult();
       }
     };
 
     function showResult() {
-      progressBar.style.width = "100%";
-      const pct = Math.round((score / questions.length) * 100);
+      isFinished = true;
+      updateStats();
+      const total = questions.length || 1;
+      const pct = Math.round((score / total) * 100);
+      const wrongItems = history
+        .map((h, i) => ({ ...h, qNum: i + 1 }))
+        .filter(h => !h.isCorrect);
+
       let msg = "ممتاز جداً! مستوى قوي ومستعد للامتحان.";
       if (pct < 50) msg = "بداية جيدة، راجع النقاط التي أخطأت فيها وأعد المحاولة.";
       else if (pct < 80) msg = "جيد جداً! فاضل لك لمسات بسيطة وتقفل الدرجة.";
+
+      const reviewHtml = wrongItems.length === 0
+        ? `<div class="review-item" style="text-align: center;">مبروك! لم تخطئ في أي سؤال.</div>`
+        : wrongItems.map(h => `
+            <div class="review-item bad">
+              <div><strong>س${h.qNum}:</strong> ${h.q}</div>
+              <div style="margin-top: 4px;">
+                إجابتك: <strong>${h.chosen}</strong> | الصحيح: <strong>${h.correct}</strong>
+              </div>
+            </div>
+          `).join("");
 
       quizCard.innerHTML = `
         <div class="result-box">
@@ -4157,15 +4246,7 @@
           </div>
           <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
           <div class="review-list">
-            ${history.map((h, i) => `
-              <div class="review-item ${h.isCorrect ? "" : "bad"}">
-                <div><strong>س${i + 1}:</strong> ${h.q}</div>
-                <div style="margin-top: 4px;">
-                  إجابتك: <strong>${h.chosen}</strong>
-                  ${!h.isCorrect ? ` | الصحيح: <strong>${h.correct}</strong>` : ""}
-                </div>
-              </div>
-            `).join("")}
+            ${reviewHtml}
           </div>
         </div>
       `;
@@ -4174,11 +4255,20 @@
     window.restartQuiz = function() {
       index = 0;
       score = 0;
+      answered = false;
+      currentSelectedIdx = null;
+      isFinished = false;
       history.length = 0;
+      clearState();
       renderQuestion();
     };
 
-    renderQuestion();
+    const restored = loadState();
+    if (restored && isFinished) {
+      showResult();
+    } else {
+      renderQuestion();
+    }
   </script>
 </body>
 </html>
