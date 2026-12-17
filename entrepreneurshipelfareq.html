@@ -2435,9 +2435,9 @@
     const pctVal = document.getElementById("pctVal");
     const progressBar = document.getElementById("progressBar");
 
-    function saveState() {
+   function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
           index,
           score,
           answered,
@@ -2450,13 +2450,13 @@
 
     function clearState() {
       try {
-        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
       } catch (e) {}
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = sessionStorage.getItem(STORAGE_KEY);
         if (!raw) return false;
         const data = JSON.parse(raw);
         if (!Array.isArray(data.history)) return false;
