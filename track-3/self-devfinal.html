@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تطوير الذات وتنمية الإبداع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .progress-wrap {
+      background: var(--card);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .q-type {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #dcfce7;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #fee2e2;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #09111e;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 3px solid var(--accent);
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .review-list {
+      text-align: right;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-right: 4px solid var(--ok);
+      font-size: 0.92rem;
+    }
+
+    .review-item.bad {
+      border-right-color: var(--err);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+<div class="header">
+      <h1>امتحان: تطوير الذات وتنمية الإبداع</h1>
+      <p>60 سؤالاً تفاعلياً (20 اختيار من متعدد و40 صح وخطأ) مع تصحيح فوري</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">السؤال</div>
+        <div class="stat-val" id="qCounter">1 / 10</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">النتيجة</div>
+        <div class="stat-val" id="scoreVal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">النسبة</div>
+        <div class="stat-val" id="pctVal">0%</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "quiz_state_self_dev_creativity";
+
+ const questions = [
+   // السؤال الأول: اختيار من متعدد (1 - 20)
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... هي المسؤولة عن إحداث الاضطرابات الانفعالية، والسبب في معظم الأعراض المرتبطة بالضغوط لدى الفرد، كما أنها تسيطر على تفكيره وتوجه سلوكه، فضلاً عن أنها غير واقعية، وغير منطقية، وغير مرنة.",
+    options: ["الأفكار اللاعقلانية", "خداع الذات", "التحيزات المعرفية", "المعتقدات"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... تمثل قدرة الفرد على التحدي والالتزام والتحكم واستخدام كل ما لديه من إمكانيات لمواجهة مواقف الحياة الضاغطة.",
+    options: ["الرفاهية النفسية", "التنعيم الذاتي", "رأس المال النفسي", "الصلابة النفسية"],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... هو اتجاه الفرد نحو التمسك بقيمه ومبادئه في الحياة، واعتقاده بقيمة العمل الذي يؤديه وتحمله المسئولية تجاه نفسه والآخرين.",
+    options: ["التحكم", "الالتزام", "التحدي", "المساندة الاجتماعية"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "يتمحور دور الصلابة النفسية في .......",
+    options: [
+      "تخفيف حدة الضغوط التي يصطدم بها الفرد في حياته",
+      "تقوم بتسهيل عمليات الإدراك والتقويم والمواجهة",
+      "انتقاء استراتيجيات المواجهة الأكثر فاعلية في مواجهة الضغوط الحياتية",
+      "جميع ما سبق صحيح",
+    ],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... اعتقاد الشخص إن ما يطرأ من تغيير على جوانب حياته أمر وضروري للنمو أكثر من كونه تهديداً مما يساعده على المبادرة واستكشاف البيئة.",
+    options: ["التحكم", "الالتزام", "التحدي", "المساندة الاجتماعية"],
+    answer: 2,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... هو محاولة الفرد التأثير في نتائج الأحداث حتى وإن كانت هذه الأحداث مرهقة وضاغطة.",
+    options: ["التحكم", "الالتزام", "التحدي", "المساندة الاجتماعية"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... هو نظام تنموي يرتكز على تحسين مهارات الذات وسلوكياتها عبر مجموعة من العمليات المستمرة والرافدة لشخصية الفرد.",
+    options: ["تطوير الذات", "تحقيق الأهداف", "الهدف", "السمو الذاتي"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "الشخصية ....... تعلم قوة قانون الاعتقاد والتوقع.",
+    options: ["السيكوباتية", "السلبية", "الحدية", "الإيجابية"],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... حالة انفعالية غير سارة قوامها الشعور بالفشل وخيبة الأمل تتضمن إدراك الفرد وجود عقبات أو عوائق تحول دون إشباعه لما يسعى إلى إشباعه من حاجات ودوافع.",
+    options: ["الاكتئاب", "الإحباط", "الأفكار السلبية", "الانعزال"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "الثقة التي تزيد عن القدرات الفعلية تسمى .......",
+    options: ["الثقة بالنفس المثلى", "ضعف الثقة بالنفس", "الثقة بالنفس الزائفة", "الشفقة بالذات"],
+    answer: 2,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... يعني أن يدرك الفرد خبراته وسلوكياته وأفعاله.",
+    options: ["تنظيم الذات", "الوعي بالذات", "الذات الانفعالية", "الحديث مع الذات"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "من أنظمة تطوير الذات .......",
+    options: ["الثقة بالنفس", "الوعي الذاتي", "تقدير الذات", "جميع ما سبق"],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "من مسببات التفكير السلبي لدى الفرد .......",
+    options: ["العقل", "الإرادة", "الانفعالات السلبية", "المؤثرات الداخلية والخارجية"],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "الشخص ذو التفكير الإيجابي يمتلك .......",
+    options: ["الاعتقاد الواضح", "الرؤية الواضحة", "الذات الانفعالية", "الحديث مع الذات"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "القوة الثلاثية هي جذور الاتزان والتفكير الإيجابي ولو فقد أحدهم يكون الإنسان عرضه للتفكير السلبي ومن بينها .......",
+    options: ["القرار", "الاختيار", "المسؤولية", "جميع ما سبق"],
+    answer: 3,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "من صفات الشخصية السلبية .......",
+    options: ["القدرة على الإنجاز المهني", "تحقيق الأهداف", "الاعتقاد والتوقع السلبي", "القدرة على إقامة العلاقات الاجتماعية"],
+    answer: 2,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... يعني الميل إلى التأمل الباطني وفحص الذات والمشاعر الداخلية.",
+    options: ["الوعي الذاتي الخاص", "الوعي الذاتي العام", "الكفاءة الذاتية الداخلية", "التعلم المنظم ذاتياً"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... هو مفتاح النجاح لإدراك جوانب القوة والضعف حيث تجعل الفرد مدركاً لقدراته وحدودها كما تعطيه تغذية راجعة وتوضح له أخطائه.",
+    options: ["تقدير الذات المرتفع/ الإيجابي", "التقدير الدقيق للذات", "الثقة بالنفس", "الوعي الوجداني الإيجابي"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "....... يعتبر من أبعاد تقدير الذات؛ حيث يفكر الفرد بشكل واعٍ عن ذاته، ويضع في حسبانه التباين بين ذاته المثالية، والذات المدركة (الذات الحقيقية) والإحساس بالكفاءة والقدرة على الوصول إلى النتائج المرغوبة.",
+    options: ["البعد السلوكي", "البعد الوجداني", "البعد المعرفي", "الدافعية الأكاديمية"],
+    answer: 2,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "اختيار من متعدد",
+    q: "في هذا المستوى، يرى الأفراد أنفسهم على درجة كبيرة من الأهمية، ويستحقون قدراً عظيماً من الاحترام والتقدير.",
+    options: ["تقدير الذات المرتفع/ الإيجابي", "تقدير الذات المنخفض", "تقدير الذات المتوسط", "تقدير الذات السلبي"],
+    answer: 0,
+  },
+
+  // السؤال الثاني: صح وخطأ (1 - 21)
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "تقدير الذات تكوين افتراضي، يدرك مباشرة ويستدل عليه من خلال استجابات الفرد للمثيرات الاجتماعية والفيزيقية والثقافية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الثقة الزائدة في النفس Overconfident أو ما تسمى بالثقة الزائفة False Confidence تعتبر مشكلة أكثر حدة من مشكلة ضعف الثقة بالنفس.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "تحقيق الذات Self-Actualization هو أعلى مستوى في هرم ماسلو للاحتياجات البشرية، حيث يمثل المستوى الرابع، وفي هذه المرحلة يسعى الفرد إلى تحقيق إمكانياته الكاملة وتنمية مواهبه وقدراته.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "يتسم تقدير الذات بالثبات المطلق؛ كما أنه غير قابل للتغيير والتحسين.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الشخصية الناجحة تركز على الحل فقط ولا تستفيد من أي تحدٍ تواجهه وتستخدمه في التخطيط للمستقبل.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "التفكير الإيجابي يؤدي إلى الفعل الإيجابي وليس شرط أن تكون النتائج إيجابية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الوعي الموضوعي يعني إدراك الفرد بذاته وشعوره بالبيئة الداخلية مباشرة.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "تقدير الذات مكوناً أحادياً، له عدة أبعاد معرفية ووجدانية وسلوكية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "للإحباط آثاراً متنوعة بعضها إيجابي وبعضها سلبي.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "توقع الفشل والقلق والخوف المستمر من أهم أسباب انعدام الثقة بالنفس SELF CONFIDENCE.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "من أساليب تطوير الذات عمل تحليل لنقاط القوة والضعف وتحديدها، حيث تعتمد على بناء نقاط القوة التي يجب استغلالها وتطويرها، ومحاربة نقاط الضعف والقصور التي يجب التخلص منها.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "تشير كلمة \"تطوير\" في معناها النفسي إلى تحسين حالة الشخص النفسية والسلوكية لحال أفضل وأكثر تقدماً.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "التوقف عن تحقير الذات من أهم طرق تنمية الثقة بالنفس.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الأفراد الذين يتصفون بتقدير الذات المرتفع يدركون كم هم أشخاص مهمون وذوو قيمة، ويقاومون محاولة التلاعب النفسي بهم.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "مفهوم تقدير الذات يعني تقييم الفرد لنفسه وشعوره بالاحترام والقيمة والكفاءة.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الأفكار اللاعقلانية هي السبب في معظم الأعراض المرتبطة بالضغوط لدى الفرد، كما أنها تسيطر على تفكيره وتوجه سلوكه.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "من سمات الأفراد ذوي الصلابة النفسية المرتفعة الاعتقاد بأن النجاح الذي يحققه الفرد هو نتيجة لمجهوده وليس نتيجة الحظ أو الصدفة.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "تجنب المشكلات خير من مواجهتها يعتبر من الأفكار اللاعقلانية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الأفراد الذين لديهم وعي ذاتي يكونون أكثر قدرة على التحكم بسلوكياتهم في العلاقات الاجتماعية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الموقف الإحباطي هو موقف تهديد للشخصية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الصلابة النفسية من مركبات الشخصية القاعدية التي تقي الإنسان من آثار الضغوط الحياتية المختلفة.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+
+  // صح وخطأ - الإبداع (22 - 40)
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "ليس للمبتكر أي مشكلات نفسية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبدع يبحث عن فرديته في المهام الموكلة إليه.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبدع لا يشعر بنقص في شخصيته.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر لديه الأنا عالية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر لديه نقص في شخصيته.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر لديه مشكلات نفسية وتربوية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "الطلاب المبدعون يحتاجون لمعلم مبدع.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "ليس من الضروري توفير إمكانيات تعليمية لتنمية الإبداع.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "أساس الابتكار توفير الحرية له في الإنجازات.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "ليس من الضروري توفير معلم مبدع للتلاميذ المبدعين.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبدع ليس لديه حب المغامرة في أداء المهام الصعبة.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر لديه استعدادات متعددة لحل مشكلات مختلفة في وقت واحد.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر يتصف بالانطواء.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبتكر يقدم الكثير من الحلول المتعددة للمهام المختلفة.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "للتدريب على تنمية الإبداع لابد من تأهيل معلمين لهذا الغرض.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "ليس من المهم ممارسة التدريب على إعداد برامج تنمية الإبداع.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "لا يفضل توفير أماكن وورش مجهزة لتنمية الإبداع.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "قياس الإبداع يساوي قياس الابتكار.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+  {
+    topic: "تطوير الذات وتنمية الإبداع",
+    type: "صح وخطأ",
+    q: "المبدع لا يتسم بالانبساطية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+  },
+
+
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let activeQuestions = shuffleArray(questions);
+    let index = 0;
+    let score = 0;
+    let answered = false;
+    let currentSelectedIdx = null;
+    let isFinished = false;
+    const history = [];
+
+    const quizCard = document.getElementById("quizCard");
+    const qCounter = document.getElementById("qCounter");
+    const scoreVal = document.getElementById("scoreVal");
+    const pctVal = document.getElementById("pctVal");
+    const progressBar = document.getElementById("progressBar");
+    const subtitleText = document.getElementById("subtitleText");
+
+    if (subtitleText && questions.length) {
+      subtitleText.textContent = `${questions.length} أسئلة تفاعلية (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح`;
+    }
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeQuestions,
+          index,
+          score,
+          answered,
+          currentSelectedIdx,
+          isFinished,
+          history
+        }));
+      } catch (e) {}
+    }
+
+    function clearState() {
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data.history)) return false;
+
+        if (Array.isArray(data.activeQuestions) && data.activeQuestions.length === questions.length) {
+          activeQuestions = data.activeQuestions;
+        } else {
+          activeQuestions = shuffleArray(questions);
+        }
+
+        index = Math.min(Math.max(Number(data.index) || 0, 0), Math.max(activeQuestions.length - 1, 0));
+        score = Number(data.score) || 0;
+        answered = Boolean(data.answered);
+        currentSelectedIdx =
+          typeof data.currentSelectedIdx === "number" ? data.currentSelectedIdx : null;
+        isFinished = Boolean(data.isFinished);
+
+        history.length = 0;
+        data.history.forEach(item => history.push(item));
+
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateStats() {
+      const total = activeQuestions.length || 1;
+      const shownQ = isFinished ? activeQuestions.length : Math.min(index + 1, activeQuestions.length);
+      qCounter.textContent = `${shownQ} / ${activeQuestions.length}`;
+      scoreVal.textContent = score;
+      const pct = Math.round((score / total) * 100);
+      pctVal.textContent = `${pct}%`;
+      progressBar.style.width = isFinished ? "100%" : `${(index / total) * 100}%`;
+    }
+
+    function applyAnsweredUI(selectedIdx) {
+      const item = activeQuestions[index];
+      const buttons = document.querySelectorAll(".option-btn");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const nextBtn = document.getElementById("nextBtn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) btn.classList.add("correct");
+        if (idx === selectedIdx && selectedIdx !== item.answer) btn.classList.add("wrong");
+      });
+
+      const isCorrect = selectedIdx === item.answer;
+      if (isCorrect) {
+        feedbackBox.className = "feedback ok";
+        feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> `;
+      } else {
+        feedbackBox.className = "feedback err";
+        feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong>`;
+      }
+
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function renderQuestion() {
+      if (!activeQuestions.length) {
+        quizCard.innerHTML = `<p style="text-align:center; color:var(--muted);">لا توجد أسئلة متاحة حالياً.</p>`;
+        return;
+      }
+
+      isFinished = false;
+      updateStats();
+      const item = activeQuestions[index];
+
+      quizCard.innerHTML = `
+        <div class="meta-row">
+          <span class="badge">${item.topic}</span>
+          <span class="q-type">${item.type}</span>
+        </div>
+        <div class="question-text">${index + 1}. ${item.q}</div>
+        <div class="options" id="optionsBox">
+          ${item.options.map((opt, idx) => `
+            <button class="option-btn" onclick="selectOption(${idx})">${opt}</button>
+          `).join("")}
+        </div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="actions">
+          <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+            ${index === activeQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
+          </button>
+        </div>
+      `;
+
+      if (answered && currentSelectedIdx !== null) {
+        applyAnsweredUI(currentSelectedIdx);
+      }
+    }
+
+    window.selectOption = function(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      currentSelectedIdx = selectedIdx;
+
+      const item = activeQuestions[index];
+      const isCorrect = selectedIdx === item.answer;
+
+      if (isCorrect) {
+        score++;
+      }
+
+      history.push({
+        q: item.q,
+        chosen: item.options[selectedIdx],
+        correct: item.options[item.answer],
+        isCorrect
+      });
+
+      applyAnsweredUI(selectedIdx);
+      updateStats();
+      saveState();
+    };
+
+    window.nextQuestion = function() {
+      index++;
+      answered = false;
+      currentSelectedIdx = null;
+
+      if (index < activeQuestions.length) {
+        saveState();
+        renderQuestion();
+      } else {
+        isFinished = true;
+        saveState();
+        showResult();
+      }
+    };
+
+    function showResult() {
+      isFinished = true;
+      updateStats();
+      const total = activeQuestions.length || 1;
+      const pct = Math.round((score / total) * 100);
+      const wrongItems = history
+        .map((h, i) => ({ ...h, qNum: i + 1 }))
+        .filter(h => !h.isCorrect);
+
+      let msg = "ممتاز جداً! مستوى قوي ومستعد للامتحان.";
+      if (pct < 50) msg = "بداية جيدة، راجع النقاط التي أخطأت فيها وأعد المحاولة.";
+      else if (pct < 80) msg = "جيد جداً! فاضل لك لمسات بسيطة وتقفل الدرجة.";
+
+      const reviewHtml = wrongItems.length === 0
+        ? `<div class="review-item" style="text-align: center;">مبروك! لم تخطئ في أي سؤال.</div>`
+        : wrongItems.map(h => `
+            <div class="review-item bad">
+              <div><strong>س${h.qNum}:</strong> ${h.q}</div>
+              <div style="margin-top: 4px;">
+                إجابتك: <strong>${h.chosen}</strong> | الصحيح: <strong>${h.correct}</strong>
+              </div>
+            </div>
+          `).join("");
+
+      quizCard.innerHTML = `
+        <div class="result-box">
+          <h2>انتهى الاختبار</h2>
+          <p style="color: var(--muted); margin-top: 6px;">${msg}</p>
+          <div class="score-circle">
+            <div class="score-num">${score}/${activeQuestions.length}</div>
+            <div style="font-size: 0.85rem; color: var(--muted);">${pct}%</div>
+          </div>
+          <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
+          <div class="review-list">
+            ${reviewHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    window.restartQuiz = function() {
+      activeQuestions = shuffleArray(questions);
+      index = 0;
+      score = 0;
+      answered = false;
+      currentSelectedIdx = null;
+      isFinished = false;
+      history.length = 0;
+      clearState();
+      renderQuestion();
+    };
+
+    const restored = loadState();
+    if (restored && isFinished) {
+      showResult();
+    } else {
+      renderQuestion();
+    }
+  </script>
+</body>
+</html>
