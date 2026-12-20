@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اختبار ريادة الأعمال — امتحان العام الماضي (2025/2026)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-2: #273549;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-2: #818cf8;
+        --ok: #22c55e;
+        --ok-bg: rgba(34, 197, 94, 0.14);
+        --err: #ef4444;
+        --err-bg: rgba(239, 68, 68, 0.14);
+        --border: rgba(148, 163, 184, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: radial-gradient(
+          circle at top right,
+          #1e293b 0%,
+          var(--bg) 60%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 24px 16px;
+        line-height: 1.7;
+      }
+
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.15),
+          rgba(129, 140, 248, 0.15)
+        );
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .header p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .stat-val {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .progress-wrap {
+        background: var(--card);
+        border-radius: 999px;
+        height: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.35s ease;
+      }
+
+      .quiz-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .badge {
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .q-type {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .question-text {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .option-btn {
+        width: 100%;
+        text-align: right;
+        background: var(--card-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-family: "Cairo", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .option-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .option-btn:disabled {
+        cursor: default;
+      }
+
+      .option-btn.correct {
+        background: var(--ok-bg);
+        border-color: var(--ok);
+        color: #dcfce7;
+      }
+
+      .option-btn.wrong {
+        background: var(--err-bg);
+        border-color: var(--err);
+        color: #fee2e2;
+      }
+
+      .feedback {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        display: none;
+        font-size: 0.95rem;
+      }
+
+      .feedback.ok {
+        display: block;
+        background: var(--ok-bg);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+
+      .feedback.err {
+        display: block;
+        background: var(--err-bg);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+      }
+
+      .actions {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #09111e;
+        border: none;
+        border-radius: 12px;
+        padding: 11px 22px;
+        font-family: "Cairo", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .result-box {
+        text-align: center;
+      }
+
+      .score-circle {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        margin: 16px auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(56, 189, 248, 0.12);
+        border: 3px solid var(--accent);
+      }
+
+      .score-num {
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .review-list {
+        text-align: right;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .review-item {
+        background: var(--card-2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        border-right: 4px solid var(--ok);
+        font-size: 0.92rem;
+      }
+
+      .review-item.bad {
+        border-right-color: var(--err);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>مراجعة: ريادة الأعمال</h1>
+        <p>أسئلة تفاعلية شاملة (اختيار من متعدد وصح وخطأ) مع تصحيح فوري</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">السؤال</div>
+          <div class="stat-val" id="qCounter">1 / 10</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">النتيجة</div>
+          <div class="stat-val" id="scoreVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">النسبة</div>
+          <div class="stat-val" id="pctVal">0%</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="quiz-card" id="quizCard"></div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "quiz_state_self_dev_creativity";
+
+      const questions = [
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من العوامل التي أدت إلى ظهور التربية المقصودة؟",
+          options: [
+            "بساطة الخبرات",
+            "تراكم الخبرات وظهور التخصص",
+            "عدم الحاجة لنقل الخبرات",
+            "التعلم الذاتي",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): تراكم المعارف والخبرات وتزايد التخصص استدعى تنظيماً مقصوداً للتربية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "تشير ........ إلى الاستعداد والرغبة في النجاح والأخذ بمبدأ المخاطرة والإبداع والتفاؤل والقيادة",
+          options: [
+            "الثقافة الريادية",
+            "ريادة الأعمال",
+            "المخاطر التشغيلية",
+            "الطاقة الريادية",
+          ],
+          answer: 3,
+          explain:
+            "الإجابة الصحيحة (د): الطاقة الريادية تعبّر عن الاستعداد والرغبة في النجاح والمبادرة والمخاطرة والإبداع والقيادة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من وظائف جماعة الرفاق التربوية ........",
+          options: [
+            "خبرة بالعلاقات غير المتساوية",
+            "خبرة بالعلاقات المتساوية",
+            "تقييد نمو الشخصية",
+            "العزل عن القيم",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): تتيح جماعة الرفاق للفرد خبرة بالعلاقات المتساوية والتعاون والتفاعل بين أقران متقاربين في العمر والمكانة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "يقصد بـ ........ عملية اجتماعية تفاعلية يحدد فيها الفرد فرص الابتكار وتحويل الأفكار إلى أشياء عملية",
+          options: [
+            "ريادة الأعمال",
+            "التربية عند علماء الاجتماع",
+            "التربية على ريادة الأعمال",
+            "التربية اصطلاحاً",
+          ],
+          answer: 2,
+          explain:
+            "الإجابة الصحيحة (ج): يصف هذا التربية على ريادة الأعمال كعملية اجتماعية تفاعلية لاكتشاف فرص الابتكار وتطبيقها.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "يركز البعد ........ للتربية على دراسة شخصية الفرد واستعداداته وقدراته",
+          options: ["الاجتماعي", "النفسي", "التكاملي", "جميع ما سبق"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): يرتبط البعد النفسي بدراسة الجوانب النفسية وشخصية الفرد واستعداداته وقدراته.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "وفقاً لدورة حياة الريادة فإن المرحلة التي تلي «الاكتشاف» هي ........",
+          options: ["الإطلاق", "التقييم", "التطوير", "التنفيذ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): بعد اكتشاف الفرص تأتي مرحلة التقييم للتحقق من جدواها قبل التطوير والتنفيذ.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "التربية عملية ........ حيث أنها لا تتخذ شكلاً واحداً ولا تتوقف عند مرحلة بعينها",
+          options: ["شاملة", "متغيرة", "مستمرة", "تنموية"],
+          answer: 2,
+          explain:
+            "الإجابة الصحيحة (ج): استمرار العملية التربوية دون توقف عند مرحلة معينة يعبّر عن صفة الاستمرارية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من ........ التربية أنها وسيلة اتصال وتنمية الأفراد وبقاء المجتمع",
+          options: ["أهمية", "خصائص", "مفهوم", "وظائف"],
+          answer: 3,
+          explain:
+            "الإجابة الصحيحة (د): تنمية الأفراد وحفظ بقاء المجتمع ونقل الثقافة من وظائف التربية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من السمات الشخصية التي يتمتع بها رائد الأعمال ........",
+          options: ["الاستباقية", "المخاطرة", "تحمل الغموض", "كل ما سبق"],
+          answer: 3,
+          explain:
+            "الإجابة الصحيحة (د): الاستباقية، والمخاطرة المحسوبة، وتحمّل الغموض جميعها من سمات رائد الأعمال.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "ما هو موقف التربويين والفلاسفة حول معنى التربية وتعريفها؟",
+          options: [
+            "اتفقوا جميعاً",
+            "اختلفت آراؤهم",
+            "لم يهتموا",
+            "التعريف اللغوي فقط",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): اختلفت تعريفات التربية بتنوع الفلسفات والمداخل والبيئات.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "تتمثل المهارات ........ في امتلاك رائد الأعمال للمهارات التفاعلية والفنية والتقنية",
+          options: ["الإدارية", "الإنسانية", "السلوكية", "التعليلية"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (أ): تجمع المهارات الإدارية للريادي بين الجوانب التفاعلية والفنية والتقنية والفكرية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "يقصد بـ ........ بأنها «المسار المستقبلي للمنظمة الذي يحدد الوجهة التي ترغب في الوصول إليها والمركز السوقي الذي تنوي تحقيقه»",
+          options: [
+            "الرؤية الاستراتيجية",
+            "التربية على ريادة الأعمال",
+            "القيادة",
+            "الإبداع",
+          ],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (أ): تحدد الرؤية الاستراتيجية التوجه المستقبلي والمكانة المستهدفة للمنظمة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "الغرض الرئيسي من «مرحلة التقييم» في سياق المشاريع الريادية هو ........",
+          options: [
+            "اتخاذ القرار إما بالمثابرة أو التوقف",
+            "دخول السوق",
+            "إعادة تقييم الفكرة",
+            "الحصول على تمويل",
+          ],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (أ): حسم القرار بالاستمرار والمثابرة أو التوقف والبحث عن بدائل هو جوهر مرحلة التقييم.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من أهداف التربية لريادة الأعمال ........",
+          options: ["زيادة دخل الفرد", "الاستقلال", "الإبداع", "جميع ما سبق"],
+          answer: 3,
+          explain:
+            "الإجابة الصحيحة (د): زيادة الدخل، وتعزيز الاستقلالية، وتنمية الإبداع جميعها من أهداف التربية لريادة الأعمال.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "الإبداعية في ريادة الأعمال تشير إلى ........",
+          options: [
+            "تقليد الأفكار",
+            "إنتاج أفكار جديدة",
+            "الحلول التقليدية",
+            "تجنب التغيير",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): الإبداعية ترتبط بتوليد وإنتاج أفكار جديدة ومبتكرة لحل المشكلات.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "من المضامين المختلفة لمفهوم ريادة الأعمال ........",
+          options: [
+            "الديمقراطية",
+            "التقليدية",
+            "البيروقراطية",
+            "ديمومة النجاح",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): يرتبط المضمون التقليدي لريادة الأعمال بإنشاء وإدارة المشاريع والمبادرات الاقتصادية المعتادة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "الفرق بين «رائد الأعمال» و«المدير التقليدي» يكمن غالباً في ........",
+          options: [
+            "الراتب",
+            "الميل للابتكار وتحمل المخاطر",
+            "ساعات العمل",
+            "المستوى التعليمي",
+          ],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (ب): يبرز رائد الأعمال بالمبادرة والابتكار وتحمل المخاطر مقارنة بالإدارة التقليدية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "تركز المخاطر ........ على الخطر الذي قد ينتج من إطلاق منتجات جديدة أو إنشاء أسواق جديدة",
+          options: ["الشخصية", "المالية", "الاستراتيجية", "التكتيكية"],
+          answer: 2,
+          explain:
+            "الإجابة الصحيحة (ج): طرح منتجات أو دخول أسواق جديدة يرتبط بالمخاطر الاستراتيجية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "كل مما يلي من الفوائد التي يمكن تحقيقها من خلال ريادة الأعمال ما عدا ........",
+          options: [
+            "الربح",
+            "الاستقلالية",
+            "البيروقراطية",
+            "الأمان مدى الحياة",
+          ],
+          answer: 2,
+          explain:
+            "الإجابة الصحيحة (ج): البيروقراطية ليست من فوائد ريادة الأعمال.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "اختيار من متعدد",
+          q: "عرّف أرسطو التربية بأنها ........",
+          options: [
+            "إعداد العقل لكسب المعرفة",
+            "إعداد الفرد لحياة كاملة",
+            "ترقية الكمال",
+            "جمال الجسم والروح",
+          ],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (أ): عرّف أرسطو التربية بأنها إعداد العقل لكسب العلم والمعرفة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يُعد التعليم لإنسان لحرفة أو مهنة، في حين تعد التربية الإنسان للحياة جميعها.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): التربية أوسع وتعد الإنسان للحياة الشاملة، بينما يركّز التعليم على المعارف والمهن.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تهتم التربية المستديمة بالحاضر وبالمستقبل وتركز حول احتياجات الأفراد.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تهتم التربية المستديمة بتلبية احتياجات الأفراد الحالية والمستقبلية بمرونة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "من العوامل التي أدت إلى ظهور المدرسة نمو الحركات القومية والإصلاحية.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): أسهمت الحركات القومية والإصلاحية في توسع المؤسسات المدرسية وتنظيمها.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تتمثل التربية النظامية غير الرسمية في صورة برامج دراسية وتدريبية للأفراد.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تأخذ التربية النظامية غير الرسمية شكل برامج تعليمية وتدريبية منظمة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "الريادة كلمة فرنسية الأصل، وفي اللغة العربية تعد مصدر مشتق من الفعل (ورد).",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): الكلمة في العربية من (راد / يرود) بمعنى الاستكشاف والتقدم، وليس من (ورد).",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يعد الأمان مدى الحياة، والاستقلالية من فوائد ريادة الأعمال.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): ريادة الأعمال ترتبط بالاستقلالية والفرص والمخاطرة، ولا تضمن الأمان الوظيفي مدى الحياة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تهدف الريادة إلى تحقيق «الربح» والذي يعني «التحرر من قيود العمل الوظيفي التقليدي».",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): التحرر من قيود العمل الوظيفي التقليدي يرتبط بالاستقلالية، بينما الربح عائد مالي.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تسهم ريادة الأعمال في الحد من هجرة العقول النابغة إلى الخارج.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): توفير فرص الابتكار والمشاريع محلياً يحد من هجرة الكفاءات.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "ترتكز ريادة الأعمال على التفرد والتميز في المشاريع وليس إقامة مشاريع جديدة.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): ريادة الأعمال تجمع بين إنشاء مشاريع جديدة وتحقيق التميز والقيمة المضافة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يُعد مفهوم «الاستباقية» في ريادة الأعمال اغتنام للفرص واستثماراؤها.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): الاستباقية تعني المبادرة المبكرة لاكتشاف الفرص واغتنامها.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تتمثل المهارات الفكرية في امتلاك رائد الأعمال للمعارف والأسس العلمية والتخطيطية.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): المهارات الفكرية تشمل الأسس العلمية والمعرفية والتخطيط واتخاذ القرار.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يطلق على المخاطر الاستراتيجية مصطلح المخاطر التشغيلية.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): المخاطر الاستراتيجية ترتبط بالرؤية والتوسع والأسواق الجديدة، بينما التشغيلية ترتبط بسير العمل اليومي.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "لا يعد «التحكم الذاتي» في شخصية رائد الأعمال بمثابة تقييد للإبداع والابتكار.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): التحكم الذاتي يضبط السلوك والانفعالات ولا يقيّد الإبداع والابتكار.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "ترتكز المخاطر التكتيكية على المخاطر الناشئة عن عمليات التخطيط طويلة الأمد.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): المخاطر التكتيكية ترتبط بالخطط والعمليات قصيرة/متوسطة المدى، لا التخطيط طويل الأمد فقط.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "بقاء ونجاح المؤسسة يتوقف على مدى قدرتها على تطوير استراتيجيات ملائمة تحقق ميزة تنافسية.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): بناء ميزة تنافسية عبر استراتيجيات مناسبة يدعم استدامة المؤسسة ونجاحها.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تدور التحالفات الاستراتيجية حول ثلاثة محاور هي (المشروع، العلاقة، الترخيص).",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تقوم التحالفات الاستراتيجية على هذه المحاور الأساسية للتعاون وتقاسم الموارد والفرص.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "أدى اختلاف مداخل وأساليب دراسة التربية إلى عدم الاتفاق حول مفهوم موحد للتربية.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تعدد المداخل والمنطلقات أدى إلى تعدد تعريفات التربية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تعتبر «تنمية المهارات الإنسانية» هي الأهم في سياق ريادة الأعمال، مقارنة بـ «تنمية المهارات الفنية».",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): التواصل والقيادة وبناء العلاقات (المهارات الإنسانية) حاسمة في نجاح الريادي وفريقه.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "المدرسة الديمقراطية هي التي تركز على الحفظ والتلقين لضمان المساواة في المعرفة.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): المدرسة الديمقراطية تقوم على المشاركة والحوار والتفكير لا الحفظ والتلقين.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "من مبررات الاهتمام بالتربية لريادة الأعمال أنها تمثل أحد مرتكزات التعلم مدى الحياة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): ترتبط التربية الريادية بالتعلم المستمر ومواكبة المتغيرات مدى الحياة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يتمثل الابتكار في الخدمات في عملية تقديم منتجات أو خدمات جديدة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): الابتكار في المنتجات/الخدمات يشمل تقديم سلع أو خدمات جديدة أو محسّنة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يركز البعد التكاملي للتربية على التنشئة الاجتماعية للفرد من حيث استعداداته وقدراته.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): يجمع البعد التكاملي بين الجوانب المختلفة لنمو الفرد وتنشئته.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تعكس الرؤية الاستراتيجية أولويات جميع الجهات ذات العلاقة بالمؤسسة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تراعى في صياغة الرؤية الاستراتيجية اعتبارات وأولويات الأطراف المؤثرة والمتأثرة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يقل الفكر الريادي في المجتمعات التي تهمل الحرف والعمل الحر.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): إهمال العمل الحر والحرف يضعف انتشار الثقافة والفكر الريادي.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "الوظيفة البيولوجية للأسرة تتمثل في توفير الأمن والأمان للطفل وإشباع حاجته للحنان.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): الوظيفة البيولوجية للأسرة ترتبط بالإنجاب وحفظ النوع، بينما إشباع الحنان والأمان النفسي من الوظائف النفسية والاجتماعية.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تعتبر التربية التلقائية مجالاً للإبداع الفردي وأكثر انفتاحاً على الحياة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): التربية التلقائية أقل تقييداً وتمنح مساحة أوسع للتلقائية والانفتاح على خبرات الحياة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "التعلم أعم وأشمل من التربية.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): التربية أعم وأشمل من التعلم والتعليم.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "اختراع الكتابة كان سبباً جوهرياً في نشأة المدارس كمؤسسات متخصصة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تدوين المعرفة وتراكمها بعد اختراع الكتابة ساعد على ظهور المدارس.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "الإبداع هو تحويل الأفكار إلى منتجات ملموسة، بينما الابتكار هو توليد الأفكار الجديدة.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): الإبداع يرتبط بتوليد الأفكار الجديدة، والابتكار بتطبيقها وتنفيذها عملياً.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "برزت ريادة الأعمال كتركيبة جديدة في منتصف القرن العشرين على يد الاقتصادي جوزيف شومبيتر.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): أسهم شومبيتر بدور محوري في ربط ريادة الأعمال بالابتكار والتجديد الاقتصادي، ولم تقتصر على منتصف القرن العشرين فقط.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "من الناحية اللغوية، تُشتق كلمة «تربية» من الفعل «ربا» الذي يحمل معاني النماء والزيادة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تشتق «التربية» لغوياً من معاني الزيادة والنماء والنشأة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تضمن «الأخلاق المهنية» في ريادة الأعمال تحقيق الاستدامة والمسؤولية الاجتماعية.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): الالتزام الأخلاقي والمسؤولية الاجتماعية يدعمان استدامة المشروع وثقة المجتمع.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "ارتبط ظهور التربية بظهور الإنسان على وجه الأرض.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): رافقت التربية وجود الإنسان وتفاعله مع بيئته ومجتمعه.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "رائد الأعمال في اللغة العربية هو الشخص الذي يرسله قومه لاستكشاف وتحديد مواطن الكلأ والعشب.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): هذا أصل المعنى اللغوي لكلمة «الرائد».",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "تشتق التربية أهدافها وتصوغ نفسها طبقاً لرغبات المعلمين.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): تُشتق أهداف التربية من فلسفة المجتمع وحاجاته ونمو المتعلم، لا من رغبات المعلمين.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "توصف البيئة المدرسية بأنها بيئة «موسعة» لأنها تعمل على تبسيط المواد التعليمية وتسهيلها على التلاميذ.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): توصف البيئة المدرسية بالموسعة لأنها تنظّم وتبسّط الخبرات وتيسّر تعلّمها.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يتمثل الدور الحيوي للتربية على ريادة الأعمال عالمياً في تحقيق التنمية البشرية والاقتصادية المستدامة.",
+          options: ["صح", "خطأ"],
+          answer: 0,
+          explain:
+            "الإجابة الصحيحة (صح): تسهم التربية الريادية في تنمية القدرات البشرية ودعم التنمية الاقتصادية المستدامة.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "من السمات الشخصية لرائد الأعمال «الثقة بالنفس» الذي يعني «ضبط النفس والسيطرة على العوامل الخارجية».",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): ضبط النفس والسيطرة على العوامل الداخلية/الخارجية أدق في تعريف التحكم الذاتي، بينما الثقة بالنفس تعني الإيمان بالقدرة على إنجاز المهام.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "يتميز التعليم النظامي الرسمي بأنه أكثر مرونة في بيئته الرسمية من التعليم النظامي غير الرسمي.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): التعليم النظامي الرسمي أقل مرونة وأكثر التزاماً باللوائح والمناهج المحددة من غير الرسمي.",
+        },
+        {
+          topic: "التعليم وريادة الأعمال",
+          type: "صح وخطأ",
+          q: "التربية عملية «توافقية» ثابتة لا تتغير بتغير الزمان والمكان.",
+          options: ["صح", "خطأ"],
+          answer: 1,
+          explain:
+            "الإجابة الصحيحة (خطأ): التربية عملية متغيرة ومتطورة بتغير الزمان والمكان والظروف الاجتماعية.",
+        },
+      ];
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      let activeQuestions = shuffleArray(questions);
+      let index = 0;
+      let score = 0;
+      let answered = false;
+      let currentSelectedIdx = null;
+      let isFinished = false;
+      const history = [];
+
+      const quizCard = document.getElementById("quizCard");
+      const qCounter = document.getElementById("qCounter");
+      const scoreVal = document.getElementById("scoreVal");
+      const pctVal = document.getElementById("pctVal");
+      const progressBar = document.getElementById("progressBar");
+      const subtitleText = document.getElementById("subtitleText");
+
+      if (subtitleText && questions.length) {
+        subtitleText.textContent = `${questions.length} أسئلة تفاعلية (اختيار من متعدد وصح وخطأ) مع تصحيح فوري وشرح`;
+      }
+
+      function saveState() {
+        try {
+          sessionStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              activeQuestions,
+              index,
+              score,
+              answered,
+              currentSelectedIdx,
+              isFinished,
+              history,
+            }),
+          );
+        } catch (e) {}
+      }
+
+      function clearState() {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!Array.isArray(data.history)) return false;
+
+          if (
+            Array.isArray(data.activeQuestions) &&
+            data.activeQuestions.length === questions.length
+          ) {
+            activeQuestions = data.activeQuestions;
+          } else {
+            activeQuestions = shuffleArray(questions);
+          }
+
+          index = Math.min(
+            Math.max(Number(data.index) || 0, 0),
+            Math.max(activeQuestions.length - 1, 0),
+          );
+          score = Number(data.score) || 0;
+          answered = Boolean(data.answered);
+          currentSelectedIdx =
+            typeof data.currentSelectedIdx === "number"
+              ? data.currentSelectedIdx
+              : null;
+          isFinished = Boolean(data.isFinished);
+
+          history.length = 0;
+          data.history.forEach((item) => history.push(item));
+
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function updateStats() {
+        const total = activeQuestions.length || 1;
+        const shownQ = isFinished
+          ? activeQuestions.length
+          : Math.min(index + 1, activeQuestions.length);
+        qCounter.textContent = `${shownQ} / ${activeQuestions.length}`;
+        scoreVal.textContent = score;
+        const pct = Math.round((score / total) * 100);
+        pctVal.textContent = `${pct}%`;
+        progressBar.style.width = isFinished
+          ? "100%"
+          : `${(index / total) * 100}%`;
+      }
+
+      function applyAnsweredUI(selectedIdx) {
+        const item = activeQuestions[index];
+        const buttons = document.querySelectorAll(".option-btn");
+        const feedbackBox = document.getElementById("feedbackBox");
+        const nextBtn = document.getElementById("nextBtn");
+
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add("correct");
+          if (idx === selectedIdx && selectedIdx !== item.answer)
+            btn.classList.add("wrong");
+        });
+
+        const isCorrect = selectedIdx === item.answer;
+        if (isCorrect) {
+          feedbackBox.className = "feedback ok";
+          feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> — ${item.explain}`;
+        } else {
+          feedbackBox.className = "feedback err";
+          feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
+        }
+
+        if (nextBtn) nextBtn.disabled = false;
+      }
+
+      function renderQuestion() {
+        if (!activeQuestions.length) {
+          quizCard.innerHTML = `<p style="text-align:center; color:var(--muted);">لا توجد أسئلة متاحة حالياً.</p>`;
+          return;
+        }
+
+        isFinished = false;
+        updateStats();
+        const item = activeQuestions[index];
+
+        quizCard.innerHTML = `
+        <div class="meta-row">
+          <span class="badge">${item.topic}</span>
+          <span class="q-type">${item.type}</span>
+        </div>
+        <div class="question-text">${index + 1}. ${item.q}</div>
+        <div class="options" id="optionsBox">
+          ${item.options
+            .map(
+              (opt, idx) => `
+            <button class="option-btn" onclick="selectOption(${idx})">${opt}</button>
+          `,
+            )
+            .join("")}
+        </div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="actions">
+          <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+            ${index === activeQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي"}
+          </button>
+        </div>
+      `;
+
+        if (answered && currentSelectedIdx !== null) {
+          applyAnsweredUI(currentSelectedIdx);
+        }
+      }
+
+      window.selectOption = function (selectedIdx) {
+        if (answered) return;
+        answered = true;
+        currentSelectedIdx = selectedIdx;
+
+        const item = activeQuestions[index];
+        const isCorrect = selectedIdx === item.answer;
+
+        if (isCorrect) {
+          score++;
+        }
+
+        history.push({
+          q: item.q,
+          chosen: item.options[selectedIdx],
+          correct: item.options[item.answer],
+          isCorrect,
+        });
+
+        applyAnsweredUI(selectedIdx);
+        updateStats();
+        saveState();
+      };
+
+      window.nextQuestion = function () {
+        index++;
+        answered = false;
+        currentSelectedIdx = null;
+
+        if (index < activeQuestions.length) {
+          saveState();
+          renderQuestion();
+        } else {
+          isFinished = true;
+          saveState();
+          showResult();
+        }
+      };
+
+      function showResult() {
+        isFinished = true;
+        updateStats();
+        const total = activeQuestions.length || 1;
+        const pct = Math.round((score / total) * 100);
+        const wrongItems = history
+          .map((h, i) => ({ ...h, qNum: i + 1 }))
+          .filter((h) => !h.isCorrect);
+
+        let msg = "ممتاز جداً! مستوى قوي ومستعد للامتحان.";
+        if (pct < 50)
+          msg = "بداية جيدة، راجع النقاط التي أخطأت فيها وأعد المحاولة.";
+        else if (pct < 80) msg = "جيد جداً! فاضل لك لمسات بسيطة وتقفل الدرجة.";
+
+        const reviewHtml =
+          wrongItems.length === 0
+            ? `<div class="review-item" style="text-align: center;">مبروك! لم تخطئ في أي سؤال.</div>`
+            : wrongItems
+                .map(
+                  (h) => `
+            <div class="review-item bad">
+              <div><strong>س${h.qNum}:</strong> ${h.q}</div>
+              <div style="margin-top: 4px;">
+                إجابتك: <strong>${h.chosen}</strong> | الصحيح: <strong>${h.correct}</strong>
+              </div>
+            </div>
+          `,
+                )
+                .join("");
+
+        quizCard.innerHTML = `
+        <div class="result-box">
+          <h2>انتهى الاختبار</h2>
+          <p style="color: var(--muted); margin-top: 6px;">${msg}</p>
+          <div class="score-circle">
+            <div class="score-num">${score}/${activeQuestions.length}</div>
+            <div style="font-size: 0.85rem; color: var(--muted);">${pct}%</div>
+          </div>
+          <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
+          <div class="review-list">
+            ${reviewHtml}
+          </div>
+        </div>
+      `;
+      }
+
+      window.restartQuiz = function () {
+        activeQuestions = shuffleArray(questions);
+        index = 0;
+        score = 0;
+        answered = false;
+        currentSelectedIdx = null;
+        isFinished = false;
+        history.length = 0;
+        clearState();
+        renderQuestion();
+      };
+
+      const restored = loadState();
+      if (restored && isFinished) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    </script>
+  </body>
+</html>
