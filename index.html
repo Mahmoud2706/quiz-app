@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
 
-  <!-- Vendor CSS Files (CDN) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
 
   <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
@@ -45,9 +45,7 @@
       --border: rgba(148, 163, 184, 0.16);
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -240,21 +238,26 @@
     }
 
     @keyframes waveHand {
+
       0%,
       60%,
       100% {
         transform: rotate(0deg);
       }
+
       10%,
       30% {
         transform: rotate(14deg);
       }
+
       20% {
         transform: rotate(-8deg);
       }
+
       40% {
         transform: rotate(-4deg);
       }
+
       50% {
         transform: rotate(10deg);
       }
@@ -265,6 +268,7 @@
         opacity: 0;
         transform: translateY(-6px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -289,6 +293,35 @@
       max-width: 650px;
       margin: 0 auto 22px;
       font-size: 1rem;
+    }
+
+    .visitor-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .visitor-stat-card {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 22px;
+      min-width: 160px;
+      text-align: center;
+    }
+
+    .visitor-stat-num {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .visitor-stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     /* ===== Sections ===== */
@@ -784,8 +817,13 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     @keyframes scaleUp {
@@ -793,6 +831,7 @@
         opacity: 0;
         transform: scale(0.93);
       }
+
       to {
         opacity: 1;
         transform: scale(1);
@@ -803,6 +842,7 @@
       .hero-box {
         padding: 30px 18px;
       }
+
       .nav-links .hide-mobile {
         display: none;
       }
@@ -811,16 +851,16 @@
 </head>
 
 <body lang="ar" dir="rtl">
-  <!-- شاشة تسجيل الكود قبل الدخول -->
+  <!-- شاشة تسجيل الاسم قبل الدخول -->
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-box">
       <div class="welcome-icon">
-        <i class="bi bi-shield-lock-fill"></i>
+        <i class="bi bi-mortarboard-fill"></i>
       </div>
-      <h3>تسجيل الدخول للمنصة</h3>
-      <p>أدخل كود الدخول الخاص بك لبدء المراجعة التفاعلية وبنك الأسئلة</p>
-      <input type="text" id="visitorNameInput" class="welcome-input" placeholder="اكتب كود الدخول هنا..."
-        autocomplete="off" />
+      <h3>أهلاً بيك في المنصة!</h3>
+      <p>اكتب اسمك عشان تدخل وتبدأ المراجعة التفاعلية وبنك الأسئلة</p>
+      <input type="text" id="visitorNameInput" class="welcome-input" placeholder="اكتب اسمك هنا..."
+        autocomplete="name" />
       <button id="enterSiteBtn" class="welcome-btn" type="button">
         دخول المنصة
       </button>
@@ -861,12 +901,23 @@
           اختر المسار أو المادة وابدأ التدريب عبر بنوك الأسئلة وامتحانات
           الأعوام السابقة بواجهة سريعة ومريحة على جميع الأجهزة.
         </p>
-      </div>
 
+        <!-- <div class="visitor-stats" id="visitorStats">
+            <div class="visitor-stat-card">
+              <div class="visitor-stat-num" id="totalVisitors">--</div>
+              <div class="visitor-stat-label">إجمالي الزوار</div>
+            </div>
+            <div class="visitor-stat-card">
+              <div class="visitor-stat-num" id="todayVisitors">--</div>
+              <div class="visitor-stat-label">زوار اليوم</div>
+            </div>
+          </div> -->
+
+      </div>
       <div class="welcome-banner" id="welcomeBanner">
         <span class="welcome-wave">👋</span>
         <span id="welcomeText"></span>
-        <button type="button" class="switch-user-btn" id="switchUserBtn" title="تغيير الكود">
+        <button type="button" class="switch-user-btn" id="switchUserBtn" title="تغيير الاسم">
           مش إنت؟
         </button>
       </div>
@@ -900,109 +951,189 @@
       </div>
 
       <div class="subjects-grid" id="subjectsGrid">
-        <!-- مادة اتجاهات معاصرة في التعليم الثانوي -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('contemporary_trends')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
+
+        <div class="subjects-grid" id="subjectsGrid">
+
+        
+
+          <!-- مادة تطبيقات تكنولوجية -->
+          <!-- <div class="subject-card" data-track="3" onclick="openModal('tech_applications')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">المسار الثالث</div>
+              </div>
+              <div class="subject-title">مادة تطبيقات تكنولوجية</div>
+              <div class="subject-desc">
+                توظيف الوسائط المتعددة، المنصات التعليمية الرقمية، أدوات
+                الذكاء الاصطناعي، وتصميم المحتوى التفاعلي في التدريس.
+              </div>
             </div>
-            <div class="subject-title">مادة اتجاهات معاصرة في التعليم الثانوي</div>
-            <div class="subject-desc">
-              التوجهات الحديثة في تطوير التعليم الثانوي، التعلم الذاتي والتعاوني، توظيف المهارات الحياتية، ومواكبة التحولات التربوية العالمية.
+            <button class="start-link" type="button">دخول المادة</button>
+          </div> -->
+
+          <!-- مادة استراتيجيات تقويم -->
+          <!-- <div class="subject-card" data-track="3" onclick="openModal('assessment_strategies')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">المسار الثالث</div>
+              </div>
+              <div class="subject-title">مادة استراتيجيات التقويم</div>
+              <div class="subject-desc">
+                أدوات القياس والتقويم التربوي، إعداد الاختبارات، التقويم
+                التكويني والنهائي، وبناء معايير تقييم الأداء.
+              </div>
             </div>
+            <button class="start-link" type="button">دخول المادة</button>
+          </div> -->
+
+          <!-- مادة تدريس مصغر -->
+          <!-- <div class="subject-card" data-track="3" onclick="openModal('micro_teaching')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">المسار الثالث</div>
+              </div>
+              <div class="subject-title">مادة تدريس مصغر</div>
+              <div class="subject-desc">
+                ممارسة مهارات التدريس الأساسية، التهيئة للدرس، صياغة الأسئلة
+                الصفية، إدارة الوقت، وتلقي التغذية الراجعة لتحسين الأداء.
+              </div>
+            </div>
+            <button class="start-link" type="button">دخول المادة</button>
+          </div> -->
+
+            <!-- مادة اتجاهات معاصرة في التعليم الثانوي -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('contemporary_trends')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">مادة اتجاهات معاصرة في التعليم
+                الثانوي</div>
+              <div class="subject-desc">
+                التوجهات الحديثة في تطوير التعليم الثانوي، التعلم الذاتي
+                والتعاوني، توظيف المهارات الحياتية، ومواكبة التحولات التربوية
+                العالمية.
+              </div>
+            </div>
+            <button class="start-link" type="button">دخول المادة</button>
           </div>
-          <button class="start-link" type="button">دخول المادة</button>
+
+          <!-- مادة البحث الإجرائي -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('action_research')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">مادة البحث الإجرائي</div>
+              <div class="subject-desc">
+                تحديد المشكلات الصفية، صياغة الفرضيات، جمع البيانات وتحليلها،
+                وتطبيق خطط التحسين داخل البيئة التعليمية.
+              </div>
+            </div>
+            <button class="start-link" type="button">دخول المادة</button>
+          </div>
+
+          <!-- مادة تطبيقات الفكر التربوي -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('educationalThought')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">مادة تطبيقات الفكر التربوي</div>
+              <div class="subject-desc">
+                المدارس الفلسفية والتربوية، توظيف النظريات في الصف، المناهج،
+                وتطبيقات الفكر التربوي المعاصر.
+              </div>
+            </div>
+            <button class="start-link is-done" type="button">دخول المادة</button>
+          </div>
+
+          <!-- مادة سيكولوجية نمو العاديين والمدمجين -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('growthPsychology')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">
+                مادة سيكولوجية نمو العاديين والمدمجين
+              </div>
+              <div class="subject-desc">
+                مراحل النمو، الفروق الفردية، خصائص العاديين والمدمجين،
+                واستراتيجيات الدعم والدمج.
+              </div>
+            </div>
+            <button class="start-link is-done" type="button">دخول
+              المادة</button>
+          </div>
+
+          <!-- مادة الشخصية الإيجابية -->
+          <div class="subject-card" data-track="1" onclick="window.location.href = 'track-1/positive-personality.html'">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-1-badge">المسار الأول</div>
+              </div>
+              <div class="subject-title">الشخصية الإيجابية</div>
+              <div class="subject-desc">
+                مفاهيم الشخصية الإيجابية، بناء الذات، المرونة النفسية،
+                الدافعية،
+                والمهارات الحياتية.
+              </div>
+            </div>
+            <a class="start-link is-done" href="track-1/positive-personality.html"
+              onclick="event.stopPropagation()">دخول الشخصية الإيجابية</a>
+          </div>
+
+          <!-- مادة تطوير الذات وتنمية الإبداع -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('selfDev')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">مادة تطوير الذات وتنمية الإبداع</div>
+              <div class="subject-desc">
+                مفهوم الذات، الوعي وتقدير الذات، الثقة بالنفس، التفكير،
+                والأفكار
+                اللاعقلانية.
+              </div>
+            </div>
+            <button class="start-link is-done" type="button">
+              دخول المادة
+            </button>
+          </div>
+
+          <!-- مادة ريادة الأعمال -->
+          <div class="subject-card" data-track="1 3" onclick="openModal('entrepreneurship')">
+            <div>
+              <div class="card-top">
+                <div class="subject-icon track-3-badge">
+                  المسار الأول والثالث
+                </div>
+              </div>
+              <div class="subject-title">مادة ريادة الأعمال</div>
+              <div class="subject-desc">
+                مفاهيم ريادة الأعمال، الفرص والمشاريع الناشئة، دراسة الجدوى،
+                الابتكار، وإدارة المخاطر.
+              </div>
+            </div>
+            <button class="start-link is-done" type="button">
+              دخول المادة
+            </button>
+          </div>
         </div>
 
-        <!-- مادة البحث الإجرائي -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('action_research')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
-            </div>
-            <div class="subject-title">مادة البحث الإجرائي</div>
-            <div class="subject-desc">
-              تحديد المشكلات الصفية، صياغة الفرضيات، جمع البيانات وتحليلها، وتطبيق خطط التحسين داخل البيئة التعليمية.
-            </div>
-          </div>
-          <button class="start-link" type="button">دخول المادة</button>
+        <div class="empty-state" id="emptyState">
+          لا توجد مواد مطابقة لبحثك حالياً. جرّب كلمة بحث أخرى أو اختر "الكل".
         </div>
-
-        <!-- مادة تطبيقات الفكر التربوي -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('educationalThought')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
-            </div>
-            <div class="subject-title">مادة تطبيقات الفكر التربوي</div>
-            <div class="subject-desc">
-              المدارس الفلسفية والتربوية، توظيف النظريات في الصف، المناهج، وتطبيقات الفكر التربوي المعاصر.
-            </div>
-          </div>
-          <button class="start-link is-done" type="button">دخول المادة</button>
-        </div>
-
-        <!-- مادة سيكولوجية نمو العاديين والمدمجين -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('growthPsychology')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
-            </div>
-            <div class="subject-title">مادة سيكولوجية نمو العاديين والمدمجين</div>
-            <div class="subject-desc">
-              مراحل النمو، الفروق الفردية، خصائص العاديين والمدمجين، واستراتيجيات الدعم والدمج.
-            </div>
-          </div>
-          <button class="start-link is-done" type="button">دخول المادة</button>
-        </div>
-
-        <!-- مادة الشخصية الإيجابية -->
-        <div class="subject-card" data-track="1" onclick="window.location.href = 'track-1/positive-personality.html'">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-1-badge">المسار الأول</div>
-            </div>
-            <div class="subject-title">الشخصية الإيجابية</div>
-            <div class="subject-desc">
-              مفاهيم الشخصية الإيجابية، بناء الذات، المرونة النفسية، الدافعية، والمهارات الحياتية.
-            </div>
-          </div>
-          <a class="start-link is-done" href="track-1/positive-personality.html"
-            onclick="event.stopPropagation()">دخول الشخصية الإيجابية</a>
-        </div>
-
-        <!-- مادة تطوير الذات وتنمية الإبداع -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('selfDev')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
-            </div>
-            <div class="subject-title">مادة تطوير الذات وتنمية الإبداع</div>
-            <div class="subject-desc">
-              مفهوم الذات، الوعي وتقدير الذات، الثقة بالنفس، التفكير، والأفكار اللاعقلانية.
-            </div>
-          </div>
-          <button class="start-link is-done" type="button">دخول المادة</button>
-        </div>
-
-        <!-- مادة ريادة الأعمال -->
-        <div class="subject-card" data-track="1 3" onclick="openModal('entrepreneurship')">
-          <div>
-            <div class="card-top">
-              <div class="subject-icon track-3-badge">المسار الأول والثالث</div>
-            </div>
-            <div class="subject-title">مادة ريادة الأعمال</div>
-            <div class="subject-desc">
-              مفاهيم ريادة الأعمال، الفرص والمشاريع الناشئة، دراسة الجدوى، الابتكار، وإدارة المخاطر.
-            </div>
-          </div>
-          <button class="start-link is-done" type="button">دخول المادة</button>
-        </div>
-      </div>
-
-      <div class="empty-state" id="emptyState">
-        لا توجد مواد مطابقة لبحثك حالياً. جرّب كلمة بحث أخرى أو اختر "الكل".
-      </div>
     </section>
   </main>
 
@@ -1016,6 +1147,20 @@
       </p>
     </div>
   </footer>
+
+  <!-- Popup Modal -->
+  <div class="modal-overlay" id="subjectModal" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-header-custom">
+        <h2 id="modalTitle">اختر الصفحة</h2>
+        <button class="close-btn" type="button" onclick="closeModal()" aria-label="إغلاق">
+          &times;
+        </button>
+      </div>
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+
   <script>
     // ======= إعداد رابط Google Apps Script =======
     const SCRIPT_URL =
@@ -1391,3 +1536,5 @@
 </body>
 
 </html>
+
+  
