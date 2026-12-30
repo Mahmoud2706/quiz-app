@@ -6,49 +6,47 @@
 
 <head>
 
-<meta charset="utf-8" />
+  <meta charset="utf-8" />
 
-<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-<title>منصة الاختبارات وبنك الأسئلة التفاعلي</title>
+  <title>منصة الاختبارات وبنك الأسئلة التفاعلي</title>
 
-<meta name="description"
+  <meta name="description"
+    content="منصة اختبارات تفاعلية وبنك أسئلة للمراجعة والتدريب مع تتبع التقدم وتنظيم المواد والاختبارات." />
 
-content="منصة اختبارات تفاعلية وبنك أسئلة للمراجعة والتدريب مع تتبع التقدم وتنظيم المواد والاختبارات." />
-
-<meta name="keywords" content="اختبارات تفاعلية, بنك أسئلة, مراجعة, تدريب, اختبارات أونلاين" />
-
-
-
-<!-- Favicons (اتأكد من وجود الصور دي في المشروع أو امسح السطرين لو مش موجودين) -->
-
-<!-- <link href="assets/img/profile/mahmoud.jpg" rel="icon" /> -->
-
-<!-- <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" /> -->
+  <meta name="keywords" content="اختبارات تفاعلية, بنك أسئلة, مراجعة, تدريب, اختبارات أونلاين" />
 
 
 
-<!-- Fonts -->
+  <!-- Favicons (اتأكد من وجود الصور دي في المشروع أو امسح السطرين لو مش موجودين) -->
 
-<link href="https://fonts.googleapis.com" rel="preconnect" />
+  <!-- <link href="assets/img/profile/mahmoud.jpg" rel="icon" /> -->
 
-<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
-
-rel="stylesheet" />
+  <!-- <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" /> -->
 
 
 
-<!-- Vendor CSS Files (CDN) -->
+  <!-- Fonts -->
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
 
 
 
-<!-- Open Graph / Social Meta Tags -->
+  <!-- Vendor CSS Files (CDN) -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+
+
+  <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quiz-bank-three.vercel.app/" />
   <meta property="og:title" content="منصة الاختبارات وبنك الأسئلة التفاعلي" />
@@ -1132,351 +1130,374 @@ rel="stylesheet" />
       <div class="modal-links" id="modalLinks"></div>
     </div>
   </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p class="footer-copy">
+        © 2026 منصة الاختبارات وبنك الأسئلة التفاعلي — تم التطوير بواسطة
+        <a href="https://mahmoud2706.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="dev-link"
+          title="زيارة معرض الأعمال">محمود رفعت</a>
+      </p>
+    </div>
+  </footer>
 
-  <script>
-    // ======= إعداد رابط Google Apps Script =======
-    const SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbzUXkU57zkXu-X4qQcsQmT5kgzQhRosqIxYasOW51tnP1rI3-MEb4Kny96z8cTfsrMU/exec"; // <-- حط رابط الـ Web App (/exec) هنا
+  <!-- Popup Modal -->
+  <div class="modal-overlay" id="subjectModal" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-header-custom">
+        <h2 id="modalTitle">اختر الصفحة</h2>
+        <button class="close-btn" type="button" onclick="closeModal()" aria-label="إغلاق">
+          &times;
+        </button>
+      </div>
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+</body>
+<script>
+  // ======= إعداد رابط Google Apps Script =======
+  const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzUXkU57zkXu-X4qQcsQmT5kgzQhRosqIxYasOW51tnP1rI3-MEb4Kny96z8cTfsrMU/exec"; // <-- حط رابط الـ Web App (/exec) هنا
 
-    // ======= إعدادات الجلسة (6 ساعات) =======
-    const SESSION_KEY = "quiz_visitor_session";
-    const SESSION_TTL_MS = 6 * 60 * 60 * 1000; // 6 ساعات بالمللي ثانية
+  // ======= إعدادات الجلسة (6 ساعات) =======
+  const SESSION_KEY = "quiz_visitor_session";
+  const SESSION_TTL_MS = 6 * 60 * 60 * 1000; // 6 ساعات بالمللي ثانية
 
-    const welcomeOverlay = document.getElementById("welcomeOverlay");
-    const visitorNameInput = document.getElementById("visitorNameInput");
-    const enterSiteBtn = document.getElementById("enterSiteBtn");
-    const welcomeStatus = document.getElementById("welcomeStatus");
+  const welcomeOverlay = document.getElementById("welcomeOverlay");
+  const visitorNameInput = document.getElementById("visitorNameInput");
+  const enterSiteBtn = document.getElementById("enterSiteBtn");
+  const welcomeStatus = document.getElementById("welcomeStatus");
 
-    function getValidSessionName() {
-      try {
-        const raw = localStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
+  function getValidSessionName() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
 
-        const session = JSON.parse(raw);
-        if (!session || !session.name || !session.expiresAt) {
-          localStorage.removeItem(SESSION_KEY);
-          return null;
-        }
-
-        if (Date.now() > session.expiresAt) {
-          localStorage.removeItem(SESSION_KEY);
-          return null;
-        }
-
-        return session.name;
-      } catch (e) {
+      const session = JSON.parse(raw);
+      if (!session || !session.name || !session.expiresAt) {
         localStorage.removeItem(SESSION_KEY);
         return null;
       }
-    }
 
-    function renderWelcomeBanner(name) {
-      const banner = document.getElementById("welcomeBanner");
-      const textEl = document.getElementById("welcomeText");
-      if (!banner || !textEl || !name) return;
-
-      const hour = new Date().getHours();
-      let greeting = "مساء الخير";
-      if (hour >= 5 && hour < 12) greeting = "صباح الخير";
-      else if (hour >= 12 && hour < 17) greeting = "نهارك سعيد";
-
-      const phrases = [
-        `${greeting} يا <span class="welcome-name">${name}</span>، جاهز تقفل الامتحان النهارده؟`,
-        `نوّرت المنصة يا <span class="welcome-name">${name}</span> — بالتوفيق في المراجعة!`,
-        `${greeting} يا <span class="welcome-name">${name}</span>، اختار المادة وابدأ التحدي!`,
-      ];
-
-      const randomPhrase =
-        phrases[Math.floor(Math.random() * phrases.length)];
-      textEl.innerHTML = randomPhrase;
-      banner.classList.add("show");
-    }
-    const activeVisitorName = getValidSessionName();
-    if (activeVisitorName) {
-      welcomeOverlay.classList.add("hidden");
-      renderWelcomeBanner(activeVisitorName);
-    }
-    const switchUserBtn = document.getElementById("switchUserBtn");
-    if (switchUserBtn) {
-      switchUserBtn.addEventListener("click", () => {
+      if (Date.now() > session.expiresAt) {
         localStorage.removeItem(SESSION_KEY);
-        visitorNameInput.value = "";
-        welcomeStatus.textContent = "";
-        enterSiteBtn.disabled = false;
-        enterSiteBtn.textContent = "دخول المنصة";
-        document.getElementById("welcomeBanner").classList.remove("show");
-        welcomeOverlay.classList.remove("hidden");
-        visitorNameInput.focus();
-      });
-    }
-
-    async function loadVisitorStats() {
-      const totalEl = document.getElementById("totalVisitors");
-      const todayEl = document.getElementById("todayVisitors");
-      if (!totalEl || !todayEl || !SCRIPT_URL.startsWith("http")) return;
-
-      try {
-        const res = await fetch(SCRIPT_URL, { cache: "no-store" });
-        const data = await res.json();
-        totalEl.textContent = Number(data.total ?? 0).toLocaleString("ar-EG");
-        todayEl.textContent = Number(data.today ?? 0).toLocaleString("ar-EG");
-      } catch (err) {
-        totalEl.textContent = "—";
-        todayEl.textContent = "—";
-      }
-    }
-
-    async function handleVisitorSubmit() {
-      const name = visitorNameInput.value.trim();
-      if (!name) {
-        welcomeStatus.textContent = "من فضلك اكتب اسمك الأول.";
-        visitorNameInput.focus();
-        return;
+        return null;
       }
 
-      enterSiteBtn.disabled = true;
-      enterSiteBtn.textContent = "جاري الدخول...";
+      return session.name;
+    } catch (e) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+  }
+
+  function renderWelcomeBanner(name) {
+    const banner = document.getElementById("welcomeBanner");
+    const textEl = document.getElementById("welcomeText");
+    if (!banner || !textEl || !name) return;
+
+    const hour = new Date().getHours();
+    let greeting = "مساء الخير";
+    if (hour >= 5 && hour < 12) greeting = "صباح الخير";
+    else if (hour >= 12 && hour < 17) greeting = "نهارك سعيد";
+
+    const phrases = [
+      `${greeting} يا <span class="welcome-name">${name}</span>، جاهز تقفل الامتحان النهارده؟`,
+      `نوّرت المنصة يا <span class="welcome-name">${name}</span> — بالتوفيق في المراجعة!`,
+      `${greeting} يا <span class="welcome-name">${name}</span>، اختار المادة وابدأ التحدي!`,
+    ];
+
+    const randomPhrase =
+      phrases[Math.floor(Math.random() * phrases.length)];
+    textEl.innerHTML = randomPhrase;
+    banner.classList.add("show");
+  }
+  const activeVisitorName = getValidSessionName();
+  if (activeVisitorName) {
+    welcomeOverlay.classList.add("hidden");
+    renderWelcomeBanner(activeVisitorName);
+  }
+  const switchUserBtn = document.getElementById("switchUserBtn");
+  if (switchUserBtn) {
+    switchUserBtn.addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      visitorNameInput.value = "";
       welcomeStatus.textContent = "";
+      enterSiteBtn.disabled = false;
+      enterSiteBtn.textContent = "دخول المنصة";
+      document.getElementById("welcomeBanner").classList.remove("show");
+      welcomeOverlay.classList.remove("hidden");
+      visitorNameInput.focus();
+    });
+  }
 
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ name: name }),
-        });
+  async function loadVisitorStats() {
+    const totalEl = document.getElementById("totalVisitors");
+    const todayEl = document.getElementById("todayVisitors");
+    if (!totalEl || !todayEl || !SCRIPT_URL.startsWith("http")) return;
 
-        const sessionData = {
-          name: name,
-          loginAt: Date.now(),
-          expiresAt: Date.now() + SESSION_TTL_MS,
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
-        welcomeOverlay.classList.add("hidden");
-        renderWelcomeBanner(name);
-        loadVisitorStats();
-      } catch (err) {
-        console.error("Script fetch error:", err);
-        welcomeStatus.textContent = "حصل خطأ في الاتصال، حاول تاني.";
-        enterSiteBtn.disabled = false;
-        enterSiteBtn.textContent = "دخول المنصة";
-      }
+    try {
+      const res = await fetch(SCRIPT_URL, { cache: "no-store" });
+      const data = await res.json();
+      totalEl.textContent = Number(data.total ?? 0).toLocaleString("ar-EG");
+      todayEl.textContent = Number(data.today ?? 0).toLocaleString("ar-EG");
+    } catch (err) {
+      totalEl.textContent = "—";
+      todayEl.textContent = "—";
+    }
+  }
+
+  async function handleVisitorSubmit() {
+    const name = visitorNameInput.value.trim();
+    if (!name) {
+      welcomeStatus.textContent = "من فضلك اكتب اسمك الأول.";
+      visitorNameInput.focus();
+      return;
     }
 
-    enterSiteBtn.addEventListener("click", handleVisitorSubmit);
-    visitorNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleVisitorSubmit();
+    enterSiteBtn.disabled = true;
+    enterSiteBtn.textContent = "جاري الدخول...";
+    welcomeStatus.textContent = "";
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name: name }),
+      });
+
+      const sessionData = {
+        name: name,
+        loginAt: Date.now(),
+        expiresAt: Date.now() + SESSION_TTL_MS,
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+      welcomeOverlay.classList.add("hidden");
+      renderWelcomeBanner(name);
+      loadVisitorStats();
+    } catch (err) {
+      console.error("Script fetch error:", err);
+      welcomeStatus.textContent = "حصل خطأ في الاتصال، حاول تاني.";
+      enterSiteBtn.disabled = false;
+      enterSiteBtn.textContent = "دخول المنصة";
+    }
+  }
+
+  enterSiteBtn.addEventListener("click", handleVisitorSubmit);
+  visitorNameInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleVisitorSubmit();
+  });
+
+  loadVisitorStats();
+
+  // ======= بيانات المواد والفلترة =======
+  const subjectsData = {
+    action_research: {
+      title: "مادة البحث الإجرائي",
+      links: [
+        {
+          title: "مادة البحث الإجرائي — المرام",
+          sub: "بنك أسئلة المرام — خطوات البحث، المشكلات الصفية، وتحليل البيانات",
+          url: "track-3/action-research/maram.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/action-research/final.html",
+        },
+      ],
+    },
+    contemporary_trends: {
+      title: "مادة اتجاهات معاصرة في التعليم الثانوي",
+      links: [
+
+        {
+          title: "مادة اتجاهات معاصرة في التعليم الثانوي  (صح وخطأ)",
+          sub: "بنك أسئلة المرام — التوجهات الحديثة، المهارات الحياتية، والتطوير",
+          url: "track-3/contemporary-trends/maram-tf.html",
+        },
+        {
+          title: "مادة اتجاهات معاصرة في التعليم الثانوي  (اختر)",
+          sub: "بنك أسئلة المرام — اختيار من متعدد: التوجهات الحديثة، المهارات الحياتية، والتطوير",
+          url: "track-3/contemporary-trends/maram-mcq.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/contemporary-trends/final.html",
+        },
+      ],
+    },
+    tech_applications: {
+      title: "مادة تطبيقات تكنولوجية",
+      links: [
+        {
+          title: "مادة تطبيقات تكنولوجية — المرام",
+          sub: "بنك أسئلة المرام — المنصات الرقمية، الوسائط، والذكاء الاصطناعي",
+          url: "track-3/tech-applications/maram.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/tech-applications/final.html",
+        },
+      ],
+    },
+    assessment_strategies: {
+      title: "مادة استراتيجيات التقويم",
+      links: [
+        {
+          title: "مادة استراتيجيات التقويم — المرام",
+          sub: "بنك أسئلة المرام — أدوات القياس، الاختبارات، ومعايير الأداء",
+          url: "track-3/assessment-strategies/maram.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/assessment-strategies/final.html",
+        },
+      ],
+    },
+    micro_teaching: {
+      title: "مادة تدريس مصغر",
+      links: [
+        {
+          title: "مادة تدريس مصغر — المرام",
+          sub: "بنك أسئلة المرام — مهارات التدريس، الأسئلة الصفية، وإدارة الوقت",
+          url: "track-3/micro-teaching/maram.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/micro-teaching/final.html",
+        },
+      ],
+    },
+
+    educationalThought: {
+      title: "مادة تطبيقات الفكر التربوي",
+      links: [
+        {
+          title: "مادة تطبيقات الفكر التربوي — المرام",
+          sub: "بنك أسئلة المرام — المدارس التربوية، المناهج، والتطبيقات الصفية",
+          url: "track-3/educational-thought/maram.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/educational-thought/final.html",
+        },
+      ],
+    },
+    growthPsychology: {
+      title: "مادة سيكولوجية نمو العاديين والمدمجين",
+      links: [
+        {
+          title: "مادة سيكولوجية نمو المدمجين",
+          sub: "بنك أسئلة المرام — خصائص المدمجين واستراتيجيات الدعم والدمج",
+          url: "track-3/growth-psychology/maram.html",
+        },
+        {
+          title: "مادة سيكولوجية نمو العاديين",
+          sub: "بنك أسئلة المرام — مراحل النمو ومبادئه والعوامل المؤثرة فيه",
+          url: "track-3/growth-psychology/maram1.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/growth-psychology/final.html",
+        },
+      ],
+    },
+    selfDev: {
+      title: "مادة تطوير الذات وتنمية الإبداع",
+      links: [
+        {
+          title: "بنك الأسئلة والمراجعة الأساسية",
+          sub: "مفهوم الذات، الوعي وتقدير الذات، الثقة بالنفس",
+          url: "track-3/self-dev/self-dev.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة شاملة لامتحان العام الماضي",
+          url: "track-3/self-dev/self-devfinal.html",
+        },
+      ],
+    },
+    entrepreneurship: {
+      title: "مادة ريادة الأعمال",
+      links: [
+        {
+          title: "مادة ريادة الأعمال — المرام",
+          sub: "بنك أسئلة المرام",
+          url: "track-3/entrepreneurship/maram.html",
+        },
+        {
+          title: "مادة ريادة الأعمال — الفريق",
+          sub: "بنك أسئلة الفريق",
+          url: "track-3/entrepreneurship/fareq.html",
+        },
+        {
+          title: "امتحان العام الماضي (2025/2026)",
+          sub: "مراجعة امتحان نصف العام الماضي",
+          url: "track-3/entrepreneurship/final.html",
+        },
+      ],
+    },
+  };
+
+  let currentTrack = "all";
+  const modal = document.getElementById("subjectModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalLinks = document.getElementById("modalLinks");
+
+  const statSubjectsEl = document.getElementById("statSubjects");
+  if (statSubjectsEl) {
+    statSubjectsEl.textContent =
+      document.querySelectorAll(".subject-card").length;
+  }
+
+  function filterTrack(track, btn) {
+    currentTrack = track;
+    document
+      .querySelectorAll(".filter-btn")
+      .forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = document
+      .getElementById("searchInput")
+      .value.trim()
+      .toLowerCase();
+    const cards = document.querySelectorAll(".subject-card");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const tracks = (card.dataset.track || "").split(/\s+/);
+      const trackMatch =
+        currentTrack === "all" || tracks.includes(currentTrack);
+      const textMatch =
+        !query || card.innerText.toLowerCase().includes(query);
+      const show = trackMatch && textMatch;
+      card.classList.toggle("hidden", !show);
+      if (show) visibleCount++;
     });
 
-    loadVisitorStats();
+    document.getElementById("emptyState").style.display =
+      visibleCount === 0 ? "block" : "none";
+  }
 
-    // ======= بيانات المواد والفلترة =======
-    const subjectsData = {
-      action_research: {
-        title: "مادة البحث الإجرائي",
-        links: [
-          {
-            title: "مادة البحث الإجرائي — المرام",
-            sub: "بنك أسئلة المرام — خطوات البحث، المشكلات الصفية، وتحليل البيانات",
-            url: "track-3/action-research/maram.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/action-research/final.html",
-          },
-        ],
-      },
-      contemporary_trends: {
-        title: "مادة اتجاهات معاصرة في التعليم الثانوي",
-        links: [
+  function openModal(subjectKey) {
+    const data = subjectsData[subjectKey];
+    if (!data) return;
 
-          {
-            title: "مادة اتجاهات معاصرة في التعليم الثانوي  (صح وخطأ)",
-            sub: "بنك أسئلة المرام — التوجهات الحديثة، المهارات الحياتية، والتطوير",
-            url: "track-3/contemporary-trends/maram-tf.html",
-          },
-          {
-            title: "مادة اتجاهات معاصرة في التعليم الثانوي  (اختر)",
-            sub: "بنك أسئلة المرام — اختيار من متعدد: التوجهات الحديثة، المهارات الحياتية، والتطوير",
-            url: "track-3/contemporary-trends/maram-mcq.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/contemporary-trends/final.html",
-          },
-        ],
-      },
-      tech_applications: {
-        title: "مادة تطبيقات تكنولوجية",
-        links: [
-          {
-            title: "مادة تطبيقات تكنولوجية — المرام",
-            sub: "بنك أسئلة المرام — المنصات الرقمية، الوسائط، والذكاء الاصطناعي",
-            url: "track-3/tech-applications/maram.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/tech-applications/final.html",
-          },
-        ],
-      },
-      assessment_strategies: {
-        title: "مادة استراتيجيات التقويم",
-        links: [
-          {
-            title: "مادة استراتيجيات التقويم — المرام",
-            sub: "بنك أسئلة المرام — أدوات القياس، الاختبارات، ومعايير الأداء",
-            url: "track-3/assessment-strategies/maram.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/assessment-strategies/final.html",
-          },
-        ],
-      },
-      micro_teaching: {
-        title: "مادة تدريس مصغر",
-        links: [
-          {
-            title: "مادة تدريس مصغر — المرام",
-            sub: "بنك أسئلة المرام — مهارات التدريس، الأسئلة الصفية، وإدارة الوقت",
-            url: "track-3/micro-teaching/maram.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/micro-teaching/final.html",
-          },
-        ],
-      },
-
-      educationalThought: {
-        title: "مادة تطبيقات الفكر التربوي",
-        links: [
-          {
-            title: "مادة تطبيقات الفكر التربوي — المرام",
-            sub: "بنك أسئلة المرام — المدارس التربوية، المناهج، والتطبيقات الصفية",
-            url: "track-3/educational-thought/maram.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/educational-thought/final.html",
-          },
-        ],
-      },
-      growthPsychology: {
-        title: "مادة سيكولوجية نمو العاديين والمدمجين",
-        links: [
-          {
-            title: "مادة سيكولوجية نمو المدمجين",
-            sub: "بنك أسئلة المرام — خصائص المدمجين واستراتيجيات الدعم والدمج",
-            url: "track-3/growth-psychology/maram.html",
-          },
-          {
-            title: "مادة سيكولوجية نمو العاديين",
-            sub: "بنك أسئلة المرام — مراحل النمو ومبادئه والعوامل المؤثرة فيه",
-            url: "track-3/growth-psychology/maram1.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/growth-psychology/final.html",
-          },
-        ],
-      },
-      selfDev: {
-        title: "مادة تطوير الذات وتنمية الإبداع",
-        links: [
-          {
-            title: "بنك الأسئلة والمراجعة الأساسية",
-            sub: "مفهوم الذات، الوعي وتقدير الذات، الثقة بالنفس",
-            url: "track-3/self-dev/self-dev.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة شاملة لامتحان العام الماضي",
-            url: "track-3/self-dev/self-devfinal.html",
-          },
-        ],
-      },
-      entrepreneurship: {
-        title: "مادة ريادة الأعمال",
-        links: [
-          {
-            title: "مادة ريادة الأعمال — المرام",
-            sub: "بنك أسئلة المرام",
-            url: "track-3/entrepreneurship/maram.html",
-          },
-          {
-            title: "مادة ريادة الأعمال — الفريق",
-            sub: "بنك أسئلة الفريق",
-            url: "track-3/entrepreneurship/fareq.html",
-          },
-          {
-            title: "امتحان العام الماضي (2025/2026)",
-            sub: "مراجعة امتحان نصف العام الماضي",
-            url: "track-3/entrepreneurship/final.html",
-          },
-        ],
-      },
-    };
-
-    let currentTrack = "all";
-    const modal = document.getElementById("subjectModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalLinks = document.getElementById("modalLinks");
-
-    const statSubjectsEl = document.getElementById("statSubjects");
-    if (statSubjectsEl) {
-      statSubjectsEl.textContent =
-        document.querySelectorAll(".subject-card").length;
-    }
-
-    function filterTrack(track, btn) {
-      currentTrack = track;
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const query = document
-        .getElementById("searchInput")
-        .value.trim()
-        .toLowerCase();
-      const cards = document.querySelectorAll(".subject-card");
-      let visibleCount = 0;
-
-      cards.forEach((card) => {
-        const tracks = (card.dataset.track || "").split(/\s+/);
-        const trackMatch =
-          currentTrack === "all" || tracks.includes(currentTrack);
-        const textMatch =
-          !query || card.innerText.toLowerCase().includes(query);
-        const show = trackMatch && textMatch;
-        card.classList.toggle("hidden", !show);
-        if (show) visibleCount++;
-      });
-
-      document.getElementById("emptyState").style.display =
-        visibleCount === 0 ? "block" : "none";
-    }
-
-    function openModal(subjectKey) {
-      const data = subjectsData[subjectKey];
-      if (!data) return;
-
-      modalTitle.textContent = data.title;
-      modalLinks.innerHTML = data.links
-        .map(
-          (link) => `
+    modalTitle.textContent = data.title;
+    modalLinks.innerHTML = data.links
+      .map(
+        (link) => `
               <a href="${link.url}" class="modal-link-item">
                 <div>
                   <span class="modal-link-title">${link.title}</span>
@@ -1485,28 +1506,26 @@ rel="stylesheet" />
                 <span class="modal-arrow">←</span>
               </a>
             `,
-        )
-        .join("");
+      )
+      .join("");
 
-      modal.classList.add("active");
+    modal.classList.add("active");
+  }
+
+  function closeModal() {
+    modal.classList.remove("active");
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === modal) {
+      closeModal();
     }
+  }
 
-    function closeModal() {
-      modal.classList.remove("active");
-    }
-
-    function handleOverlayClick(e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-  </script>
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>
 </body>
 
 </html>
-
-  
